@@ -89,3 +89,32 @@ test("rendered reviewer reads dynamic text and reports selectors from visible DO
     await browser.close();
   }
 });
+
+test("type inventory compares visible peers within the same role, family and weight", async () => {
+  const { reviewPage } = await import("./page.mjs");
+  const browser = await chromium.launch({
+    channel: process.env.SECOND_CUT_BROWSER || undefined,
+  });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(
+      '<main style="font-family:Arial"><p style="font-size:14px">Due today</p><p style="font-size:16px">Due tomorrow</p><h2 style="font-size:15px">Payments</h2><p hidden style="font-size:12px">Hidden</p></main>',
+    );
+    const { typography } = await reviewPage(page, {
+      context: "interface",
+      currentFamily: "Public Sans",
+    });
+    assert.equal(typography.inventory.nearSizes.length, 1);
+    assert.deepEqual(typography.inventory.nearSizes[0].sizes, [14, 16]);
+    assert.equal(
+      typography.inventory.styles.some((s) => s.sample === "Hidden"),
+      false,
+    );
+    assert.equal(
+      typography.candidates.some((f) => f.family === "Public Sans"),
+      false,
+    );
+  } finally {
+    await browser.close();
+  }
+});

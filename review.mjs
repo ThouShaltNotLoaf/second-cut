@@ -1,34 +1,5 @@
-// The browser and the CLI use the same checks. Line numbers start at one.
-export const typeBriefs = {
-  reading: {
-    family: "Newsreader",
-    role: "Reading",
-    fallback: "Georgia, serif",
-    reason:
-      "Production Type drew Newsreader for long passages on screens. Try its optical sizing at your intended reading size.",
-    test: "Read two paragraphs at phone width. Check whether your eye finds the start of the next line.",
-    source: "https://productiontype.com/font/newsreader",
-  },
-  interface: {
-    family: "Public Sans",
-    role: "Interface",
-    fallback: "system-ui, sans-serif",
-    reason:
-      "USWDS developed Public Sans for interfaces. Its quiet shapes leave the wording of a control to do the work.",
-    test: "Set your longest button label at its real width, then check wrapping at 200% zoom.",
-    source: "https://public-sans.digital.gov/",
-  },
-  data: {
-    family: "IBM Plex Mono",
-    role: "Data",
-    fallback: "ui-monospace, monospace",
-    reason:
-      "IBM uses Plex Mono for code and data points. Equal-width characters make small differences in aligned IDs easier to inspect.",
-    test: "Compare two IDs that differ by one character. Check zero against O and one against lowercase l.",
-    source:
-      "https://www.ibm.com/brand/experience-guides/developer/brand/typography/",
-  },
-};
+import { typeBriefs } from "./typography.mjs";
+export { typeBriefs };
 
 const voiceRules = [
   {
@@ -223,7 +194,7 @@ export function review(text, context = "interface", reference = "") {
 
 export function reviewBlocks(blocks, context = "interface", reference = "") {
   if (!Object.hasOwn(typeBriefs, context))
-    throw new Error("Choose reading, interface or data.");
+    throw new Error("Choose reading, interface, heading or data.");
   /** @type {(VoiceFinding | DeletionFinding)[]} */
   const findings = [];
   for (const [index, block] of blocks.entries()) {

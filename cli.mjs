@@ -4,14 +4,17 @@ import { stdin } from "node:process";
 import { extname } from "node:path";
 import { editNotice, review, reviewBlocks } from "./review.mjs";
 
+import { typeOptions } from "./typography.mjs";
+
 const usage =
-  "Usage: node cli.mjs [--format tagged|notice|html|jsx|tsx] [--context reading|interface|data] [--reference writing.txt] [file|-]\nReads UTF-8 text from a file or stdin and writes a JSON review.";
+  "Usage: node cli.mjs [--format tagged|notice|html|jsx|tsx] [--context reading|interface|heading|data] [--current-font FAMILY] [--reference writing.txt] [file|-]\nReads UTF-8 text from a file or stdin and writes a JSON review.";
 async function main(args) {
   if (args.includes("--help")) {
     console.log(usage);
     return;
   }
   let context;
+  let currentFamily;
   let format;
   let file;
   let referenceFile;
@@ -24,6 +27,10 @@ async function main(args) {
     } else if (arg === "--context") {
       context = args.shift();
       if (!context) throw new Error(usage);
+    } else if (arg === "--current-font") {
+      currentFamily = args.shift();
+      if (!currentFamily || currentFamily.startsWith("--"))
+        throw new Error(usage);
     } else if (arg === "--reference") {
       referenceFile = args.shift();
       if (!referenceFile) throw new Error(usage);
@@ -31,6 +38,8 @@ async function main(args) {
       throw new Error(usage);
     else file = arg;
   }
+  if (currentFamily && !context)
+    throw new Error("Choose --context when comparing a current font.");
   let text;
   if (file && file !== "-") text = await readFile(file, "utf8");
   else {
@@ -68,6 +77,7 @@ async function main(args) {
     result = { ...notice.report, edited: notice.edited };
   } else result = review(text, context, reference);
   if (!context) delete result.typography;
+  else result.typography = typeOptions(context, currentFamily);
   console.log(JSON.stringify(result, null, 2));
 }
 main(process.argv.slice(2)).catch((error) => {

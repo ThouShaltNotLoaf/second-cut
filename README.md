@@ -24,7 +24,7 @@ An agent that reads Markdown can also follow [SKILL.md](SKILL.md) from a clone o
 | --- | --- |
 | A caption says “12 of 20 seats used” under the same labeled value. | A copy finding quotes both lines. A caption adding “last week” stays. |
 | A receipt opens with “Here’s the thing.” | The phrase checker can trim a stock opener. Your agent uses a writing sample to judge tone and phrasing. |
-| Two receipt IDs differ by O and 0. | A source-linked type brief suggests a face and a reading test. Your agent compares it with the current face using the real IDs at their shipping size. |
+| Two receipt IDs differ by O and 0. | A source-linked shortlist gives three candidates and a reading test. Your agent compares it with the current face using the real IDs at their shipping size. |
 | One plan name takes two lines. | A browser test reports the change in button alignment and checks for clipping at two widths and text sizes. |
 
 ## Review a real file
@@ -68,9 +68,20 @@ node cli.mjs --format notice notice.txt
 node cli.mjs --context reading --reference writing.txt draft.txt
 ```
 
-The default text format accepts Markdown headings, plain body lines and explicit block roles such as `[eyebrow]`, `[metric]` and `[caption]`. Use `--format notice` for the portfolio demo’s convention of a heading on the first nonblank line. Use `-` for stdin. An empty list means no built-in pattern matched. The reference comparison reports sentence counts and median lengths. The agent makes editorial judgments about voice.
+The default text format accepts Markdown headings, plain body lines and explicit block roles such as `[eyebrow]`, `[metric]` and `[caption]`. Use `--format notice` when the first nonblank line is a heading. Use `-` for stdin. An empty list means no built-in pattern matched. The reference comparison reports sentence counts and median lengths. The agent makes editorial judgments about voice.
 
-Choose `reading`, `interface` or `data` to request a type brief. Each gives a candidate, its source, and a test. Individual readers differ in which face they read fastest. Compare on your own page. [Reading study](https://research.adobe.com/publication/towards-individuated-reading-experiences-different-fonts-increase-reading-speed-for-different-individuals/) · [USWDS typography](https://designsystem.digital.gov/components/typography/)
+Run `node cli.mjs --context heading --current-font "Playfair Display" draft.txt` to compare other headline faces. The current family is excluded from the candidates. Each one links to its designer, foundry, or design system. The alternatives below are editorial choices to test on a real page.
+
+| When the current treatment feels familiar | Faces to try | What to compare |
+| --- | --- | --- |
+| A high-contrast serif headline overwhelms a short title | Archivo, Barlow Condensed, Bitter | Try a sturdy sans, a narrower heading and a slab serif on the longest title. |
+| Generic app labels in Inter or Roboto | Public Sans, Atkinson Hyperlegible Next, Source Sans 3 | Use the longest button label and an account name with similar letters. |
+| A display face also sets every paragraph | Newsreader, Literata, Source Serif 4 | Read two paragraphs at phone width. Compare apparent size and line length. |
+| Every value is set in the default code font | IBM Plex Mono, Intel One Mono, Source Code Pro | Compare O/0 and I/l/1 in the actual ID format. Try the existing face with tabular figures for prices. |
+
+A reading study found that different readers reached their best speeds in different faces. Use that evidence to guide a comparison on the reader’s task. The foundry references describe each candidate’s design intent. [Reading study](https://research.adobe.com/publication/towards-individuated-reading-experiences-different-fonts-increase-reading-speed-for-different-individuals/)
+
+With a browser page, `reviewPage(page, {context:"interface", currentFamily:"Inter"})` also returns a type inventory. Inspect its same-role examples before introducing more type. Three equivalent labels at 14, 15 and 16 px may work at one size; a section heading that signals a real change of subject can keep its distinction. Inspect the role groups for extra families and weights. Try an existing design-system token and recheck the same screen at phone width and increased text size. [USWDS font-size tokens](https://designsystem.digital.gov/design-tokens/typesetting/font-size/)
 
 ## Tests and license
 

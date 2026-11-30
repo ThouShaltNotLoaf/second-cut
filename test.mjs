@@ -123,3 +123,15 @@ test("the plain-text example removes a repeat and edits only unquoted matches", 
     "Notice\n[button] Notice",
   );
 });
+
+test("type shortlists are task-specific, sourced, and can omit the current family", async () => {
+  const { typeBriefs, typeOptions } = await import("./typography.mjs");
+  const all = Object.values(typeBriefs).flatMap((b) => b.candidates);
+  assert.equal(new Set(all.map((f) => f.family)).size, 12);
+  assert.ok(all.every((f) => f.reason && f.source.startsWith("https://")));
+  assert.deepEqual(
+    typeOptions("heading", '"Bitter", serif').candidates.map((f) => f.family),
+    ["Archivo", "Barlow Condensed"],
+  );
+  assert.throws(() => typeOptions("constructor"));
+});
