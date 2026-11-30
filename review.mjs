@@ -33,7 +33,7 @@ export const typeBriefs = {
 const voiceRules = [
   {
     id: "staged-opener",
-    pattern: /^Here['’]s the thing:[ \t]+(?=[A-Z])/g,
+    pattern: /^Here['’]s the thing[.:][ \t]+(?=[A-Z])/g,
     replacement: "",
     why: "Start with the fact. This opener only announces it.",
     bodyOnly: true,
@@ -73,7 +73,7 @@ const voiceRules = [
   {
     id: "vague-promise",
     pattern:
-      /\b(?:seamless(?:ly)?|game[- ]changing|best[- ]in[- ]class|revolutionary)\b/gi,
+      /\b(?:seamless(?= (?:experience|workflow|journey|integration)\b)|seamlessly|next-generation(?= (?:platform|solution)\b)|game[- ]changing|best[- ]in[- ]class|revolutionary)\b/gi,
     why: "What changes for the reader? Name the observable difference if you can substantiate it, or drop the claim.",
   },
 ];
@@ -83,7 +83,8 @@ const voiceRules = [
 
 function words(text) {
   // Codes, prices, and other compact data can be case or punctuation sensitive.
-  if (/[0-9_/@+#=]/.test(text) || /[a-z][A-Z]/.test(text)) return text.trim();
+  if (/[0-9_/@+#=]/.test(text) || /[a-z][A-Z]|[A-Z]{2}/.test(text))
+    return text.trim();
   return text
     .toLocaleLowerCase("en")
     .trim()
@@ -94,6 +95,8 @@ function words(text) {
 function voiceFindings(text, line, role) {
   /** @type {VoiceFinding[]} */
   const findings = [];
+  if (!["body", "heading", "eyebrow", "caption"].includes(role))
+    return findings;
   const quotes = [
     ...text.matchAll(
       /“[^”]*”|‘[^’]*’|"[^"]*"|`[^`]*`|(?:^|\s)'[^']+'(?=\s|[.,!?]|$)/g,
@@ -163,14 +166,21 @@ function repeatsMetric(caption, metric) {
   if (!parts) return false;
   const [, label, value] = parts;
   const text = caption.text.replace(/[.]$/, "").trim();
-  const labelText = label.toLowerCase();
+  // Only ordinary sentence-initial nouns may change case. Unit symbols,
+  // names and the rest of the label stay exact (MB/Mb, US/us, pH/PH).
+  const normalizeLabel = (name) =>
+    name.replace(
+      /^(Seats|Users|Invoices|Orders|Payments|Items|Accounts)\b/,
+      (noun) => noun.toLowerCase(),
+    );
+  const labelText = normalizeLabel(label);
   // Match the numeric part verbatim (including signs and decimal precision).
   if (!/^[-+$€£(0-9]/u.test(value) || /[0-9]/u.test(label)) return false;
   const space = " ";
   if (text.startsWith(value + space))
-    return text.slice(value.length + 1).toLowerCase() === labelText;
+    return normalizeLabel(text.slice(value.length + 1)) === labelText;
   if (text.endsWith(": " + value))
-    return text.slice(0, -value.length - 2).toLowerCase() === labelText;
+    return normalizeLabel(text.slice(0, -value.length - 2)) === labelText;
   return false;
 }
 
@@ -204,12 +214,16 @@ function rhythm(text) {
 export function review(text, context = "interface", reference = "") {
   if (typeof text !== "string" || !text.trim())
     throw new Error("Supply some English copy to review.");
-  if (!Object.hasOwn(typeBriefs, context))
-    throw new Error("Choose reading, interface or data.");
   const blocks = text
     .split(/\r?\n/)
     .map(parseLine)
     .filter((block) => block.text);
+  return reviewBlocks(blocks, context, reference);
+}
+
+export function reviewBlocks(blocks, context = "interface", reference = "") {
+  if (!Object.hasOwn(typeBriefs, context))
+    throw new Error("Choose reading, interface or data.");
   /** @type {(VoiceFinding | DeletionFinding)[]} */
   const findings = [];
   for (const [index, block] of blocks.entries()) {
@@ -219,12 +233,20 @@ export function review(text, context = "interface", reference = "") {
         : block.role === "body"
           ? blocks[index - 1]
           : undefined;
-    if (neighbor?.role === "heading" && repeatsHeading(block, neighbor)) {
+    if (
+      neighbor?.role === "heading" &&
+      neighbor.scope === block.scope &&
+      repeatsHeading(block, neighbor)
+    ) {
       findings.push({
         kind: "deletion",
         rule: "repeated-heading",
         line: block.line,
         quote: block.text,
+        ...(block.selector && {
+          selector: block.selector,
+          keptSelector: neighbor.selector,
+        }),
         keptLine: neighbor.line,
         keptQuote: neighbor.text,
         reason: "The adjacent heading already names this content.",
@@ -234,6 +256,7 @@ export function review(text, context = "interface", reference = "") {
     if (
       block.role === "caption" &&
       metric?.role === "metric" &&
+      metric.scope === block.scope &&
       repeatsMetric(block, metric)
     ) {
       findings.push({
@@ -241,13 +264,19 @@ export function review(text, context = "interface", reference = "") {
         rule: "repeated-metric",
         line: block.line,
         quote: block.text,
+        ...(block.selector && {
+          selector: block.selector,
+          keptSelector: metric.selector,
+        }),
         keptLine: metric.line,
         keptQuote: metric.text,
         reason:
           "The labeled value already gives the same number, unit and scope.",
       });
     }
-    findings.push(...voiceFindings(block.text, block.line, block.role));
+    for (const f of voiceFindings(block.text, block.line, block.role)) {
+      findings.push(block.selector ? { ...f, selector: block.selector } : f);
+    }
   }
   const comparison = reference.trim()
     ? {
@@ -265,7 +294,7 @@ export function review(text, context = "interface", reference = "") {
 
 // Plain copy from the interactive example. The first nonblank line is the
 // heading. Keep the tagged CLI input independent so literal user text stays literal.
-export function editNotice(text) {
+export function editNotice(text, context = "interface", reference = "") {
   const lines = text.split(/\r?\n/);
   const title = lines.findIndex((line) => line.trim());
   const tagged = lines
@@ -274,7 +303,8 @@ export function editNotice(text) {
         line.trim() && (i === title ? "# " : "[body] ") + line.trim(),
     )
     .join("\n");
-  const { findings } = review(tagged);
+  const report = review(tagged, context, reference);
+  const { findings } = report;
   const edited = lines
     .map((raw, index) => {
       const line = index + 1;
@@ -296,5 +326,5 @@ export function editNotice(text) {
     })
     .filter((line) => line !== null)
     .join("\n");
-  return { edited, findings };
+  return { edited, findings, report };
 }

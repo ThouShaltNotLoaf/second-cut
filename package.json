@@ -1,0 +1,21 @@
+{
+  "name": "second-cut",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test test.mjs source.test.mjs",
+    "test:layout": "node --test layout.test.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.15",
+    "parse5": "7.3.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

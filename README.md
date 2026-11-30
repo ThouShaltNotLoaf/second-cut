@@ -1,69 +1,79 @@
 # Second Cut
 
-An AI unslop skill for coding agents. Use it when you keep asking for another design pass and the same things still feel off.
+An AI unslop skill for coding agents. Give your agent a page that feels generated and ask it to point to the exact line, type choice, or layout decision it would change.
 
-| What you notice | What Second Cut asks the agent to do |
+“Family” fit the sample card. “Family with extra storage” pushed its button down **25 pixels** in Chrome. Giving the cards a shared title row brought the difference back to **0 pixels**. Second Cut runs the same test on both versions and puts the original text back.
+
+![The same three pricing cards before and after the fix. The longer family plan title pushes its button below its neighbors in the first row. All three buttons align in the second.](examples/wrap-check.png)
+
+## Use it with your agent
+
+From your project folder, install the skill and select your coding agent.
+
+```sh
+npx skills add ThouShaltNotLoaf/second-cut
+```
+
+> Use Second Cut on my pricing page. Show me what you’d cut, what would remain, and what happens when the longest plan name wraps.
+
+An agent that reads Markdown can also follow [SKILL.md](SKILL.md) from a clone or an extracted download. The instructions work on their own. For the optional command-line and browser tools, use Node 20.19+ and run the commands below from the folder containing this README.
+
+## What gets reviewed
+
+| On the page | What you get back |
 | --- | --- |
-| A caption repeats the number above it. | Hide the caption. Point to the label and value that carry the same information. Keep any date, unit or exception that would disappear. |
-| A receipt sounds like a sales pitch. | Cut “Here’s the thing” and keep the payout deadline. Use a sample of your writing when you have one. |
-| Two transaction IDs are hard to tell apart. | Compare the actual IDs in the existing face and a candidate at the same size. Explain the choice and link to its source. |
-| One card title wraps and its button drops. | Try the longest title on desktop and phone. Measure the row and check the actions again after the fix. |
+| A caption says “12 of 20 seats used” under the same labeled value. | A copy finding quotes both lines. A caption adding “last week” stays. |
+| A receipt opens with “Here’s the thing.” | The phrase checker can trim a stock opener. Your agent uses a writing sample to judge tone and phrasing. |
+| Two receipt IDs differ by O and 0. | A source-linked type brief suggests a face and a reading test. Your agent compares it with the current face using the real IDs at their shipping size. |
+| One plan name takes two lines. | A browser test reports the change in button alignment and checks for clipping at two widths and text sizes. |
 
-## Use it on a page
-
-From your project folder:
+## Review a real file
 
 ```sh
-git clone https://github.com/ThouShaltNotLoaf/second-cut.git
+npm ci
+node cli.mjs examples/plans.html --context data
+node cli.mjs path/to/Billing.tsx
 ```
 
-Then give your coding agent a page and a brief:
+The first example reports the redundant seat caption and the payout opener. Each proposed deletion identifies what survives. Static HTML, JSX and TSX reports use one-based source lines. The parsers read literal content. For computed copy, CSS visibility or values supplied by components, inspect the rendered page.
 
-> Read second-cut/SKILL.md and review my pricing page. Show me which edits you’d make and why.
-
-The [skill instructions](SKILL.md) work on their own. An agent with browser access can inspect the rendered layout. An agent with Node.js 20 or later can also run the local copy checks. Those checks have no package dependencies and need no API key.
-
-## Try the copy checks
-
-Run these commands inside the `second-cut` folder.
-
-```sh
-node cli.mjs --context interface example.txt
-node --test test.mjs
-```
-
-Pass a text file or pipe UTF-8 text to stdin. The CLI writes JSON to stdout and sends errors to stderr. Findings are successful reviews, including an empty list. Pass --reference writing.txt to compare typical sentence length with an author sample. The comparison uses approximate sentence boundaries and reports the median word count. Use --help for syntax. Context accepts reading, interface or data.
-
-## Use from an agent
-
-Point an agent at SKILL.md, or place this folder in its supported skills directory. Agents with shell access can run the CLI directly. JavaScript tools can import review(text, context, reference) from review.mjs. The skill adds a judgment pass for paraphrases, the author's own voice, and testing a font on an actual screen.
-
-## What the report means
-
-Each finding contains a rule ID, the exact quote and a one-based line number. A deletion finding also identifies the surviving heading or labeled value and its line. Voice rules give a replacement when a narrow substitution is available. Each type brief includes a candidate, its source and a test.
-
-Use one block per line. Use Markdown headings and mark eyebrows explicitly with [eyebrow]. Plain lines are body copy. [label], [button], [status] and [hint] mark functional text. The deletion check compares adjacent blocks in reading order, ignoring blank lines. For data, mark a labeled value with [metric] and its next line with [caption]. For example, “Seats used: 12 of 20” and “12 of 20 seats used.” carry the same quantity and scope. The check preserves captions that add a period of comparison or change a unit. For headings it detects exact repeats and a small set of heading restatements. It does not parse HTML, infer authorship, inspect rendered CSS or certify factual equivalence. Keep independent scope and conditions in the human review.
-
-## Evidence
-
-Typeface choices are editorial candidates. The reading study found that the fastest face varied by reader. Test candidates against the existing face with the same real copy and size. [Reading study](https://research.adobe.com/publication/towards-individuated-reading-experiences-different-fonts-increase-reading-speed-for-different-individuals/) · [USWDS typesetting guidance](https://designsystem.digital.gov/components/typography/)
-
-Each candidate links to its foundry or design system in the JSON report. For form-label repetition, preserve the label association when changing visible wording. [GOV.UK label and heading guidance](https://design-system.service.gov.uk/get-started/labels-legends-headings/)
-
-## Review a layout in the browser
-
-For a row of cards whose actions are meant to align, an agent can use its existing browser session to measure the rendered boxes. Give the function a selector for the cards and an optional selector for the corresponding action inside each card. With Playwright:
+With an existing Playwright page, run:
 
 ```js
-import { measurePeerRows } from "./layout.mjs";
-const rows = await page.evaluate(measurePeerRows, {
-  cards: ".plan-card",
-  action: "button",
-});
+import { reviewPage } from "./page.mjs";
+const report = await reviewPage(page, {context: "data"});
 ```
 
-Compare the measurements with a two-line title, longer body copy, and a narrow viewport. The helper returns geometry in CSS pixels for each row containing at least two visible peers. Deliberately staggered cards can be different heights. Interpret the geometry against the actual design.
+Rendered findings carry selectors and DOM element order. Static analysis cannot confirm computed styles or the final accessibility tree. Check the surviving content on screen before applying a cut. To preserve an intentional passage in source or rendered checks, add a reason in `data-second-cut-ignore="quoted customer wording"` on its container.
 
-## Design references
+## Reproduce the wrap check
 
-The portfolio demo was reviewed using [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) for type references, [Humanizer](https://github.com/blader/humanizer) for the writing pass, [Taste Skill](https://github.com/Leonxlnx/taste-skill) for copy linting, [Hallmark](https://github.com/Nutlope/hallmark) and [Impeccable](https://github.com/pbakaus/impeccable) for interface audits, and Damir Sokolovsky’s [Unslop](https://github.com/heydamir/unslop) for browser snapshots. Second Cut ships its own review code and instructions.
+```sh
+npm ci
+npx playwright install chromium
+node layout-cli.mjs examples/plans.html --cards '.before .plan' --title h3 --action button --text 'Family with extra storage'
+```
+
+Repeat with `--cards '.fixed .plan'`. The command opens a disposable browser page, records the button positions, temporarily lengthens the second card’s title and measures the row again. It tests widths of 1280 and 390 CSS pixels with normal and doubled text. It distinguishes newly broken alignment, existing staggering, missing actions and a layout that stacks on a phone. Use `--index 0` for the first card or `--channel chrome` for installed Chrome.
+
+Pass your local preview URL in place of the file to check your own cards. From an existing Playwright page you can import `stressPeerRows(page, {cards, title, action, text, index, widths, scales})` from [layout.mjs](layout.mjs). Run it on a disposable page with an explicit viewport. The helper restores the viewport, text nodes and text scale after each run. The scaling probe doubles computed font sizes inside the cards. Check full browser zoom separately.
+
+## Text and typography
+
+The text-only commands run without installing dependencies:
+
+```sh
+node cli.mjs example.txt
+node cli.mjs --format notice notice.txt
+node cli.mjs --context reading --reference writing.txt draft.txt
+```
+
+The default text format accepts Markdown headings, plain body lines and explicit block roles such as `[eyebrow]`, `[metric]` and `[caption]`. Use `--format notice` for the portfolio demo’s convention of a heading on the first nonblank line. Use `-` for stdin. An empty list means no built-in pattern matched. The reference comparison reports sentence counts and median lengths. The agent makes editorial judgments about voice.
+
+Choose `reading`, `interface` or `data` to request a type brief. Each gives a candidate, its source, and a test. Individual readers differ in which face they read fastest. Compare on your own page. [Reading study](https://research.adobe.com/publication/towards-individuated-reading-experiences-different-fonts-increase-reading-speed-for-different-individuals/) · [USWDS typography](https://designsystem.digital.gov/components/typography/)
+
+## Tests and license
+
+Run `npm test` for the copy, parser and CLI regressions. After installing Chromium, run `npm run test:layout` for the real-browser checks. Set `SECOND_CUT_BROWSER=chrome` to run them with installed Chrome.
+
+[MIT license](LICENSE) · Alex Voigt

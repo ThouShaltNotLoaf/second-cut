@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { stressPeerRows } from "./layout.mjs";
+
+test("longer titles expose a regression; the fixed row holds, and all DOM edits are restored", async () => {
+  const browser = await chromium.launch({
+    channel: process.env.SECOND_CUT_BROWSER || undefined,
+  });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 950, height: 760 },
+    });
+    await page.goto(new URL("./examples/plans.html", import.meta.url).href);
+    const base = {
+      cards: ".before .plan",
+      title: "h3",
+      action: "button",
+      text: "Family with extra storage",
+    };
+    const markup = await page.locator("main").innerHTML();
+    const { results } = await stressPeerRows(page, base);
+    assert.deepEqual(
+      results.map((r) => r.status),
+      ["new misalignment", "new misalignment", "no peer row", "no peer row"],
+    );
+    assert.equal(results[0].before.spread, 0);
+    const fixed = await stressPeerRows(page, {
+      ...base,
+      cards: ".fixed .plan",
+    });
+    assert.deepEqual(
+      fixed.results.map((r) => r.status),
+      ["aligned", "aligned", "no peer row", "no peer row"],
+    );
+    assert.deepEqual(page.viewportSize(), { width: 950, height: 760 });
+    assert.equal(await page.locator("main").innerHTML(), markup);
+    await page.addStyleTag({ content: ".before .row{align-items:center}" });
+    const centered = await stressPeerRows(page, {
+      ...base,
+      widths: [1280],
+      scales: [1],
+    });
+    assert.equal(centered.results[0].status, "new misalignment");
+    await page.addStyleTag({
+      content: ".before .plan:first-child button{margin-top:32px}",
+    });
+    assert.equal(
+      (await stressPeerRows(page, { ...base, widths: [1280], scales: [1] }))
+        .results[0].status,
+      "already staggered",
+    );
+    await assert.rejects(
+      stressPeerRows(page, { ...base, title: ".missing", scales: [2] }),
+      /No title/,
+    );
+    assert.deepEqual(page.viewportSize(), { width: 950, height: 760 });
+    assert.equal(await page.locator("main").innerHTML(), markup);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("rendered reviewer reads dynamic text and reports selectors from visible DOM", async () => {
+  const { reviewPage } = await import("./page.mjs");
+  const browser = await chromium.launch({
+    channel: process.env.SECOND_CUT_BROWSER || undefined,
+  });
+  try {
+    const page = await browser.newPage();
+    await page.setContent(
+      '<style>.hidden{display:none}</style><main id="billing"><section><h2>Invoices</h2><p></p></section><section><h2 class="hidden">Accounts</h2><p>Accounts</p></section></main>',
+    );
+    await page
+      .locator("section p")
+      .first()
+      .evaluate((p) => (p.textContent = "Invoices"));
+    const { findings } = await reviewPage(page);
+    assert.equal(findings.length, 1);
+    assert.equal(
+      await page.locator(findings[0].selector).textContent(),
+      "Invoices",
+    );
+    assert.equal(
+      await page.locator(findings[0].keptSelector).evaluate((el) => el.tagName),
+      "H2",
+    );
+  } finally {
+    await browser.close();
+  }
+});
