@@ -167,3 +167,40 @@ test("the handoff reproduces three relationships and preserves the page during m
     assert.equal((await reviewPage(page,{craft})).craft[2].status,"skipped");
   } finally { await browser.close(); }
 });
+
+test("handoff version choices stay separate from the record option across input states and wrapping", async () => {
+  const { inspectCraft } = await import("./craft.mjs");
+  const browser = await chromium.launch({channel:process.env.SECOND_CUT_BROWSER || undefined});
+  try {
+    const page = await browser.newPage();
+    await page.goto(new URL("./examples/craft.html", import.meta.url).href);
+    const option = page.getByRole("checkbox", {name:"Use longer records"});
+    const revised = page.getByRole("radio", {name:"Revised"});
+    const original = page.getByRole("radio", {name:"Original"});
+    const probe = {rule:"control-spacing",controls:".craft-controls label",minGapPx:8};
+    for (const width of [960,320]) {
+      await page.setViewportSize({width,height:800});
+      await original.check();
+      const start = await page.locator(".craft-option").boundingBox();
+      await original.focus();
+      await page.keyboard.press("ArrowRight");
+      assert.ok(await revised.isChecked());
+      assert.ok(await revised.evaluate(el => el === document.activeElement && getComputedStyle(el.nextElementSibling).outlineStyle === "solid"));
+      await page.keyboard.press("Tab");
+      assert.ok(await option.evaluate(el => el === document.activeElement &&
+        getComputedStyle(el).outlineStyle === "solid" && getComputedStyle(el.parentElement).outlineStyle === "none"));
+      await page.keyboard.press("Space");
+      await option.hover();
+      assert.deepEqual(await page.locator(".craft-option").boundingBox(), start);
+      const [measurement] = await page.evaluate(inspectCraft, [probe]);
+      assert.equal(measurement.status,"within tolerance");
+      assert.equal(measurement.measurements.gaps[0].gapPx,8);
+      assert.ok(start.height >= 44);
+      const versions = await page.locator(".craft-versions").boundingBox();
+      if (width === 320) assert.ok(start.y >= versions.y + versions.height + 8);
+      else assert.ok(start.x >= versions.x + versions.width + 24);
+    }
+    await page.addStyleTag({content:".craft-versions{gap:0}"});
+    assert.equal((await page.evaluate(inspectCraft,[probe]))[0].status, "inspect");
+  } finally {await browser.close();}
+});

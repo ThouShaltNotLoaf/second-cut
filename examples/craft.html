@@ -3,11 +3,23 @@
 .craft-proof { font: 16px/1.45 system-ui,sans-serif; color:#233036; max-width:42rem; margin:0; }
 .craft-proof * { box-sizing:border-box; }
 .craft-proof fieldset { border:0; padding:0; margin:0 0 1rem; min-width:0; }
-.craft-proof legend { font-weight:650; margin-bottom:.4rem; }
-.craft-proof label { display:inline-flex; align-items:center; gap:.35rem; min-height:2.75rem; padding:.35rem .65rem; cursor:pointer; }
-.craft-proof input { appearance:auto; accent-color:#922f27; inline-size:1em; block-size:1em; }
-.craft-proof label:has(input:checked) { background:#e8ecec; border-radius:3px; }
-.craft-proof label:focus-within { outline:2px solid #922f27; outline-offset:1px; }
+.craft-proof legend { font-weight:650; padding:0; margin-bottom:.65rem; }
+.craft-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.5rem; }
+.craft-versions { display:inline-grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; max-width:100%; }
+.craft-versions label { position:relative; display:grid; cursor:pointer; }
+.craft-versions span { font-weight:600; display:grid; place-items:center; min-height:2.75rem; padding:.4rem .8rem; border:1px solid #8b9699; border-radius:4px; background:white; }
+.craft-versions input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.craft-versions input:checked + span { background:#263339; border-color:#263339; color:white; }
+.craft-versions input:focus-visible + span { outline:2px solid #922f27; outline-offset:2px; }
+.craft-option { display:inline-flex; align-items:center; gap:.55rem; min-height:2.75rem; cursor:pointer; }
+.craft-option input { appearance:auto; accent-color:#922f27; width:1.1rem; height:1.1rem; margin:0; flex:none; cursor:pointer; }
+.craft-option input:focus-visible { outline:2px solid #922f27; outline-offset:2px; }
+@media (hover:hover) {
+  .craft-versions label:hover input:not(:checked) + span { background:#f0f2f2; border-color:#536167; }
+}
+@media (forced-colors:active) {
+  .craft-versions input:checked + span { border:2px solid Highlight; color:Highlight; }
+}
 .craft-shell { padding:12px; border-radius:24px; background:#cad2d2; }
 .craft-sheet { border-radius:24px; padding:clamp(14px,4vw,28px); background:white; }
 .craft-proof h3 { font:600 1.15rem/1.4 system-ui,sans-serif; color:inherit; letter-spacing:normal; margin:0; }
@@ -32,7 +44,16 @@
 .craft-proof .craft-annotation {margin-top:.8rem; color:#70322d;}
 </style></head><body>
 <div class="craft-proof">
-<fieldset><legend>Project handoff</legend><label><input type="radio" name="craft-version" checked>Original</label><label><input type="radio" name="craft-version" id="craft-fixed">Revised</label><label><input type="checkbox" id="real-records">Use longer records</label></fieldset>
+<fieldset>
+  <legend>Project handoff</legend>
+  <div class="craft-controls">
+    <div class="craft-versions" role="radiogroup" aria-label="Version">
+      <label><input type="radio" name="craft-version" checked><span>Original</span></label>
+      <label><input type="radio" name="craft-version" id="craft-fixed"><span>Revised</span></label>
+    </div>
+    <label class="craft-option"><input type="checkbox" id="real-records">Use longer records</label>
+  </div>
+</fieldset>
 <div class="craft-shell"><div class="craft-sheet">
 <h3>Project details</h3><p class="craft-intro">View the details of this project.</p>
 <div class="craft-groups"><section><h4 id="project-label">Project</h4><p class="craft-name" id="project-name"><span class="craft-short">East Pier</span><span class="craft-long">East Pier accessibility survey and winter maintenance handoff</span></p></section>

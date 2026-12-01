@@ -24,6 +24,20 @@ export function inspectCraft(probes) {
   return probes.map(probe => {
     const skip = reason => ({ probe, status: "skipped", reason });
     const result = (candidate, measurements) => ({ probe, status: candidate ? "inspect" : "within tolerance", measurements });
+    if (probe.rule === "control-spacing") {
+      const controls = Array.from(document.querySelectorAll(probe.controls)).filter(visible);
+      if (controls.length < 2 || !Number.isFinite(probe.minGapPx) || probe.minGapPx < 0)
+        return skip("Select adjacent control hit areas and a minimum intended gap in CSS pixels.");
+      const gaps = [];
+      for (let i = 1; i < controls.length; i++) {
+        const a = rect(controls[i - 1]), b = rect(controls[i]);
+        const horizontal = Math.max(b.left - a.right, a.left - b.right);
+        const vertical = Math.max(b.top - a.bottom, a.top - b.bottom);
+        gaps.push({ from: i, to: i + 1, gapPx: round(Math.hypot(Math.max(0, horizontal), Math.max(0, vertical))),
+          overlap: horizontal < 0 && vertical < 0 });
+      }
+      return result(gaps.some(g => g.overlap || g.gapPx < probe.minGapPx), {minGapPx:probe.minGapPx, gaps});
+    }
     if (probe.rule === "alignment-drift") {
       const peers = Array.from(document.querySelectorAll(probe.peers)).filter(visible);
       if (peers.length < 2 || !peers.every(el => el.parentElement === peers[0].parentElement))

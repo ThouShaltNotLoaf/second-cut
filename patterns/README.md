@@ -20,6 +20,8 @@ node craft-cli.mjs path/to/page.html path/to/selectors.json --channel chrome
 
 Copy the shape of [the example selectors](../examples/craft.json). Choose semantic peers for each relationship. The custom run reads the page in its initial state. Inside an existing Playwright workflow, pass the array as `reviewPage(page, {craft: probes})` and read `report.craft`. Each result carries its selectors, pixel measurements or a reason it could not run. Differences within one CSS pixel are tolerated. An offset alone cannot establish the designer’s intent.
 
+To inspect an adjacent row of controls, pass a probe such as `{"rule":"control-spacing","controls":".craft-controls label","minGapPx":8}`. Use the intended spacing for your component. It measures the shortest distance between consecutive full hit areas, including after they wrap. Check pointer and keyboard states visually for competing highlights.
+
 ## Editorial tests
 
 **Narrated interface and repeated confirmation.** Review one component at a time. Make a ledger of the facts, actions, consequences and states in each sentence, icon and badge. For a proposed deletion, quote the exact surviving element that carries each fact. Preserve the only accessible announcement of success, warning, time window, exception or qualified claim. A payment-success page can lose a repeated sentence while keeping its live status. Mention an emailed receipt only when the system actually sends one.
@@ -31,3 +33,17 @@ Copy the shape of [the example selectors](../examples/craft.json). Choose semant
 ## Contributing a pattern
 
 Identify the reader task and the relationship under review. Classify it as convergence, craft or resilience. Supply the smallest original and revised examples with identical facts and a counterexample to preserve. Answer four questions: What did you notice? Why does it matter to this reader? What would you change? How can someone verify the result? Record the viewport, selectors, state and measurements where applicable. Mark editorial judgment as such and give executable rules a regression test. Popularity and model authorship require separate evidence.
+
+## Pattern names in the field guide
+
+Use the name of the observed relationship as the heading and the reader’s task in the explanation. A field-guide name may describe a result found by a browser probe or an editorial judgment.
+
+| Pattern | What to look for |
+| --- | --- |
+| Proximity inversion | A value is closer to the next label than to its own. |
+| Repeated metric | A caption restates a labeled value without adding context. |
+| Staged opener | An introductory phrase delays the first useful fact. |
+| Font convergence | A familiar type treatment recurs across unrelated jobs. |
+| Action hierarchy | Primary actions and credits compete for attention. |
+| Wrap-induced drift | One longer title moves an action away from its peers. |
+| Decimal alignment | The decimal points in comparable amounts land at different positions. |
