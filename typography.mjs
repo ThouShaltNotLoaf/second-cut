@@ -1,3 +1,4 @@
+import { familyKey, lookupFamily } from "./font-index.mjs";
 // Design intent is sourced per face. The reading tests are editorial comparisons.
 const contexts = {
   reading: {
@@ -94,15 +95,11 @@ export function typeOptions(context, currentFamily = "") {
   if (!Object.hasOwn(contexts, context))
     throw new Error("Choose reading, interface, heading or data.");
   const { role, fallback, test, faces } = contexts[context];
-  const current = currentFamily
-    .split(",")[0]
-    .replace(/["']/g, "")
-    .trim()
-    .toLowerCase();
+  const current = familyKey(currentFamily);
   const candidates = faces
-    .filter(([family]) => family.toLowerCase() !== current)
+    .filter(([family]) => familyKey(family) !== current)
     .map(([family, reason, source]) => ({ family, reason, source }));
-  return { ...candidates[0], role, fallback, test, candidates };
+  return { ...candidates[0], role, fallback, test, candidates, indexEntry: lookupFamily(currentFamily) };
 }
 
 export const typeBriefs = Object.fromEntries(
@@ -126,7 +123,7 @@ export function inspectTypeScale() {
       continue;
     const tag =
       el.closest(
-        "h1,h2,h3,h4,h5,h6,p,button,label,th,td,code,pre,figcaption,a,summary",
+        "h1,h2,h3,h4,h5,h6,p,button,label,th,td,code,pre,figcaption,a,summary,small,dt,li,blockquote",
       )?.localName ?? "text";
     const css = getComputedStyle(el);
     const family = css.fontFamily

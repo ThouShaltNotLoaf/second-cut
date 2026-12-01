@@ -1,3 +1,4 @@
+import { reviewFontInventory } from "./font-index.mjs";
 import { collectBlocks, renderedTree } from "./source.mjs";
 import { inspectAmountColumns, inspectTypeScale, typeOptions } from "./typography.mjs";
 import { reviewBlocks } from "./review.mjs";
@@ -6,7 +7,7 @@ import { reviewBlocks } from "./review.mjs";
 // Source positions in this report are DOM selectors and element order.
 export async function reviewPage(
   page,
-  { context, reference = "", currentFamily = "" } = {},
+  { context, reference = "", currentFamily = "", preserveFamilies = [] } = {},
 ) {
   const tree = await page.evaluate(renderedTree);
   const { blocks, skipped } = collectBlocks([tree]);
@@ -14,9 +15,11 @@ export async function reviewPage(
   if (!context) delete report.typography;
   else {
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const inventory = await page.evaluate(inspectTypeScale);
     report.typography = {
       ...typeOptions(context, currentFamily),
-      inventory: await page.evaluate(inspectTypeScale),
+      inventory,
+      fontIndex: reviewFontInventory(inventory.styles, preserveFamilies),
       amountColumns: await page.evaluate(inspectAmountColumns),
     };
   }

@@ -135,3 +135,18 @@ test("type shortlists are task-specific, sourced, and can omit the current famil
   );
   assert.throws(() => typeOptions("constructor"));
 });
+
+test("font index normalizes CSS aliases, distinguishes roles, and preserves chosen families", async () => {
+  const { lookupFamily, reviewFontInventory } = await import("./font-index.mjs");
+  assert.equal(lookupFamily('"__Space_Grotesk_a1b2c3", sans-serif').family, "Space Grotesk");
+  assert.equal(lookupFamily("Interstate"), undefined);
+  const styles = [{family:"Space Grotesk",role:"h1",sample:"Ferry"},
+    {family:"JetBrains Mono",role:"small",sample:"East Pier"},
+    {family:"Newsreader",role:"h2",sample:"Second Cut"}];
+  const result = reviewFontInventory(styles, ["Newsreader"]);
+  assert.equal(result.matches[2].assessment, "preserve");
+  assert.deepEqual(result.matches[2].alternatives, []);
+  assert.equal(result.pairs.length, 1);
+  assert.equal(reviewFontInventory(styles.slice(1)).pairs.length, 0);
+  assert.deepEqual(lookupFamily("General Sans").evidence, []);
+});

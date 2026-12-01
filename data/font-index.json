@@ -1,0 +1,730 @@
+{
+  "sources": {
+    "vendor": {
+      "label": "Anthropic’s frontend prompting article",
+      "url": "https://claude.com/resources/articles/improving-frontend-design-through-skills"
+    },
+    "peer": {
+      "label": "UI Anti-Slop’s published rules",
+      "url": "https://github.com/zackyalgiffari/ui-anti-slop#readme"
+    }
+  },
+  "families": [
+    {
+      "family": "Space Grotesk",
+      "role": "heading",
+      "alternatives": [
+        "Familjen Grotesk",
+        "Geologica",
+        "Epilogue"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor-reported convergence",
+          "source": "vendor"
+        },
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Instrument Serif",
+      "role": "heading",
+      "alternatives": [
+        "Libre Caslon Display",
+        "GFS Didot",
+        "Bodoni Moda"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Inter",
+      "role": "interface",
+      "alternatives": [
+        "Onest",
+        "Public Sans",
+        "Golos Text",
+        "Host Grotesk"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor default example",
+          "source": "vendor"
+        },
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Geist",
+      "role": "interface",
+      "alternatives": [
+        "Schibsted Grotesk",
+        "Hanken Grotesk",
+        "Albert Sans"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "DM Sans",
+      "role": "interface",
+      "alternatives": [
+        "Onest",
+        "Be Vietnam Pro",
+        "Commissioner"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Manrope",
+      "role": "heading",
+      "alternatives": [
+        "Albert Sans",
+        "Red Hat Display",
+        "Figtree"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "role": "interface",
+      "alternatives": [
+        "Hanken Grotesk",
+        "Be Vietnam Pro",
+        "Albert Sans"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Bricolage Grotesque",
+      "role": "heading",
+      "alternatives": [
+        "Chivo",
+        "Geologica",
+        "Asap"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Fraunces",
+      "role": "heading",
+      "alternatives": [
+        "Young Serif",
+        "Besley",
+        "Vollkorn"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Playfair Display",
+      "role": "heading",
+      "alternatives": [
+        "Prata",
+        "Libre Bodoni",
+        "Bodoni Moda"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Outfit",
+      "role": "interface",
+      "alternatives": [
+        "Red Hat Display",
+        "Jost",
+        "Figtree"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Sora",
+      "role": "heading",
+      "alternatives": [
+        "Geologica",
+        "Exo 2",
+        "Red Hat Display"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "role": "metadata",
+      "alternatives": [
+        "Commit Mono",
+        "Iosevka",
+        "Inconsolata"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Newsreader",
+      "role": "heading",
+      "alternatives": [
+        "Literata",
+        "Spectral",
+        "Source Serif 4"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Instrument Sans",
+      "role": "interface",
+      "alternatives": [
+        "Host Grotesk",
+        "Schibsted Grotesk",
+        "Golos Text"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Satoshi",
+      "role": "heading",
+      "alternatives": [
+        "Epilogue",
+        "Hanken Grotesk",
+        "Apfel Grotezk"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Cabinet Grotesk",
+      "role": "heading",
+      "alternatives": [
+        "Archivo",
+        "Anybody",
+        "Familjen Grotesk"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Clash Display",
+      "role": "heading",
+      "alternatives": [
+        "Unbounded",
+        "Anybody",
+        "Alumni Sans"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Switzer",
+      "role": "interface",
+      "alternatives": [
+        "Libre Franklin",
+        "Archivo",
+        "Public Sans"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "General Sans",
+      "role": "interface",
+      "alternatives": [
+        "Public Sans",
+        "Host Grotesk",
+        "Schibsted Grotesk"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "DM Serif Display",
+      "role": "heading",
+      "alternatives": [
+        "Gloock",
+        "Marcellus",
+        "Libre Caslon Display"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Cormorant Garamond",
+      "role": "heading",
+      "alternatives": [
+        "GFS Didot",
+        "Cardo",
+        "Old Standard TT"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Crimson Pro",
+      "role": "reading",
+      "alternatives": [
+        "Gentium Plus",
+        "Literata",
+        "Alegreya"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Sans",
+      "role": "interface",
+      "alternatives": [
+        "Barlow",
+        "Public Sans",
+        "Source Sans 3"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Mono",
+      "role": "metadata",
+      "alternatives": [
+        "Martian Mono",
+        "Source Code Pro",
+        "Courier Prime"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Space Mono",
+      "role": "metadata",
+      "alternatives": [
+        "Chivo Mono",
+        "Red Hat Mono",
+        "Azeret Mono"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Fira Code",
+      "role": "metadata",
+      "alternatives": [
+        "Monaspace Neon",
+        "Commit Mono",
+        "Recursive Mono"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor prompt example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Syne",
+      "role": "heading",
+      "alternatives": [
+        "Anybody",
+        "Chivo",
+        "Archivo"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Lora",
+      "role": "reading",
+      "alternatives": [
+        "Spectral",
+        "Vollkorn",
+        "Literata"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Roboto",
+      "role": "interface",
+      "alternatives": [
+        "Assistant",
+        "Barlow",
+        "Public Sans"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor default example",
+          "source": "vendor"
+        },
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Open Sans",
+      "role": "reading",
+      "alternatives": [
+        "Fira Sans",
+        "Asap",
+        "Commissioner"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor default example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Lato",
+      "role": "reading",
+      "alternatives": [
+        "Cabin",
+        "Assistant",
+        "Sarabun"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor default example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Poppins",
+      "role": "interface",
+      "alternatives": [
+        "Jost",
+        "Albert Sans",
+        "Be Vietnam Pro"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Montserrat",
+      "role": "heading",
+      "alternatives": [
+        "Archivo",
+        "Red Hat Display",
+        "Hanken Grotesk"
+      ],
+      "evidence": [
+        {
+          "label": "Peer lint rule",
+          "source": "peer"
+        }
+      ]
+    },
+    {
+      "family": "Nunito",
+      "role": "interface",
+      "alternatives": [
+        "M PLUS Rounded 1c",
+        "Asap",
+        "Signika"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Nunito Sans",
+      "role": "interface",
+      "alternatives": [
+        "Asap",
+        "Public Sans",
+        "Barlow"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Raleway",
+      "role": "heading",
+      "alternatives": [
+        "Archivo",
+        "Hanken Grotesk",
+        "Barlow"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Rubik",
+      "role": "interface",
+      "alternatives": [
+        "Onest",
+        "Asap",
+        "Commissioner"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Ubuntu",
+      "role": "interface",
+      "alternatives": [
+        "Fira Sans",
+        "Assistant",
+        "Public Sans"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Arial",
+      "role": "interface",
+      "alternatives": [
+        "Public Sans",
+        "Onest",
+        "Barlow"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor default example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "system-ui",
+      "role": "interface",
+      "alternatives": [
+        "Public Sans",
+        "Onest",
+        "Source Sans 3"
+      ],
+      "evidence": [
+        {
+          "label": "Vendor default example",
+          "source": "vendor"
+        }
+      ]
+    },
+    {
+      "family": "Geist Mono",
+      "role": "metadata",
+      "alternatives": [
+        "Commit Mono",
+        "Red Hat Mono",
+        "Iosevka"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "DM Mono",
+      "role": "metadata",
+      "alternatives": [
+        "Azeret Mono",
+        "Chivo Mono",
+        "Ubuntu Mono"
+      ],
+      "evidence": []
+    },
+    {
+      "family": "Roboto Mono",
+      "role": "metadata",
+      "alternatives": [
+        "Source Code Pro",
+        "Anonymous Pro",
+        "Fira Mono"
+      ],
+      "evidence": []
+    }
+  ],
+  "pairs": [
+    {
+      "heading": "Instrument Serif",
+      "companion": "DM Sans",
+      "role": "reading",
+      "test": "Read the heading and its first paragraph together. Does the change of voice mark a real change of subject?",
+      "try": [
+        "Libre Caslon Display",
+        "Hanken Grotesk"
+      ]
+    },
+    {
+      "heading": "Space Grotesk",
+      "companion": "JetBrains Mono",
+      "role": "metadata",
+      "test": "Read the labels without their technical styling. Keep the fixed-width face where readers compare codes or identifiers.",
+      "try": [
+        "Familjen Grotesk",
+        "Host Grotesk"
+      ]
+    },
+    {
+      "heading": "Space Grotesk",
+      "companion": "Inter",
+      "role": "reading",
+      "test": "Try the body face for the title too. Compare the longest heading at phone width before adding a second family.",
+      "try": [
+        "Archivo",
+        "Public Sans"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "brief": "Enterprise",
+      "heading": "Archivo",
+      "body": "Public Sans",
+      "mono": "Commit Mono"
+    },
+    {
+      "brief": "SaaS",
+      "heading": "Schibsted Grotesk",
+      "body": "Onest",
+      "mono": "Red Hat Mono"
+    },
+    {
+      "brief": "Developer tooling",
+      "heading": "Familjen Grotesk",
+      "body": "Host Grotesk",
+      "mono": "Commit Mono"
+    },
+    {
+      "brief": "Swiss minimalism",
+      "heading": "Apfel Grotezk",
+      "body": "Libre Franklin"
+    },
+    {
+      "brief": "Editorial",
+      "heading": "Libre Caslon Display",
+      "body": "Hanken Grotesk"
+    },
+    {
+      "brief": "Fashion",
+      "heading": "GFS Didot",
+      "body": "Host Grotesk"
+    },
+    {
+      "brief": "Food",
+      "heading": "Young Serif",
+      "body": "Commissioner"
+    },
+    {
+      "brief": "Science",
+      "heading": "Chivo",
+      "body": "Golos Text",
+      "mono": "Iosevka"
+    },
+    {
+      "brief": "Engineering",
+      "heading": "Barlow Condensed",
+      "body": "Barlow",
+      "mono": "Martian Mono"
+    },
+    {
+      "brief": "Fintech",
+      "heading": "Albert Sans",
+      "body": "Public Sans",
+      "mono": "Red Hat Mono"
+    },
+    {
+      "brief": "Magazine",
+      "heading": "Gloock",
+      "body": "Literata"
+    },
+    {
+      "brief": "Creative portfolio",
+      "heading": "Anybody",
+      "body": "Hanken Grotesk"
+    },
+    {
+      "brief": "Architecture",
+      "heading": "Archivo",
+      "body": "Commissioner"
+    },
+    {
+      "brief": "Civic",
+      "heading": "Public Sans",
+      "body": "Public Sans"
+    },
+    {
+      "brief": "Research",
+      "heading": "Spectral",
+      "body": "Fira Sans",
+      "mono": "Source Code Pro"
+    }
+  ],
+  "fontSources": {
+    "Schibsted Grotesk": "https://github.com/google/fonts/tree/main/ofl/schibstedgrotesk",
+    "Onest": "https://github.com/google/fonts/tree/main/ofl/onest",
+    "Familjen Grotesk": "https://github.com/google/fonts/tree/main/ofl/familjengrotesk",
+    "Host Grotesk": "https://github.com/google/fonts/tree/main/ofl/hostgrotesk",
+    "Apfel Grotezk": "https://www.collletttivo.it/typefaces/apfel-grotezk"
+  }
+}

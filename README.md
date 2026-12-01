@@ -11,12 +11,28 @@ An AI unslop skill for coding agents. Give your agent a page that feels generate
 From your project folder, install the skill and select your coding agent.
 
 ```sh
-npx skills add ThouShaltNotLoaf/second-cut
+npx skills add ThouShaltNotLoaf/second-cut --skill second-cut
 ```
 
 > Use Second Cut on my pricing page. Show me what you’d cut, what would remain, and what happens when the longest plan name wraps.
 
 An agent that reads Markdown can also follow [SKILL.md](SKILL.md) from a clone or an extracted download. The instructions work on their own. For the optional command-line and browser tools, use Node 20.19+ and run the commands below from the folder containing this README.
+
+## AI Font Index
+
+[Search the public index](https://voigt.work/second-cut/font-index/) or use the [registry](data/font-index.json) directly. It covers 44 families and 15 suggested design directions. The `directions` records give heading, body and optional mono examples. Compare them with the existing family on real content. The `fontSources` entries point to distributor files or the foundry for selected alternatives. Anthropic explicitly described a tendency to pick Space Grotesk after prompting for variety. The same article gives Playfair Display and Newsreader as examples in a prompt. Those are distinct kinds of evidence. Each record separates sourced observations from editorial alternatives. [Anthropic’s experiment](https://claude.com/resources/articles/improving-frontend-design-through-skills) · [UI Anti-Slop’s published rules](https://github.com/zackyalgiffari/ui-anti-slop#readme)
+
+`node cli.mjs --context heading --current-font "Space Grotesk" example.txt` includes the matching index entry. For a browser review, use `reviewPage(page, {context:"heading", preserveFamilies:["Newsreader"]})`. The report groups CSS families by observed role and surfaces possible pairings for inspection. Explicit user and brand choices take precedence. Source names can be build aliases, and CSS fallbacks can render different glyphs. The [benchmark](benchmarks/typography/README.md) measures actual rendered faces on archived pages and compares a matched generated cohort and baseline by role.
+
+To contribute a family or pairing, include the source, the role on the page and an example worth preserving. An editorial suggestion can join the registry without asserting a measured frequency. Include the font publisher’s license when proposing it for distribution.
+
+## Action hierarchy
+
+The [Action hierarchy companion](skills/action-hierarchy/SKILL.md) reviews clusters of links, commands and metadata. Give it a header or toolbar and ask, “Which control would someone use to get the file? What tells them that?” It follows each label to its purpose and checks whether the grouping holds when text wraps. The ZIP includes its instructions. To install just this skill:
+
+```sh
+npx skills add https://github.com/ThouShaltNotLoaf/second-cut/tree/main/skills/action-hierarchy
+```
 
 ## What gets reviewed
 
