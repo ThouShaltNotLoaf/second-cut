@@ -224,3 +224,33 @@ test("custom arrows measure the inline-end inset and native arrows need visual r
     assert.equal((await page.evaluate(inspectCraft,[{...probe,field:"#native"}]))[0].status,"skipped");
   } finally { await browser.close(); }
 });
+
+test("wrapping probes report the lost line and skip unequal comparisons", async () => {
+  const { inspectCraft } = await import("./craft.mjs");
+  const browser = await chromium.launch({channel:process.env.SECOND_CUT_BROWSER || undefined});
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`<style>
+      body {font:16px/1.4 monospace} article {width:18ch}
+      #a section {padding-inline:3ch} strong {display:block}
+      p {width:8ch}
+    </style>
+    <article id="a"><section><strong>East Pier Coffee</strong></section></article>
+    <article id="b"><strong>East Pier Coffee</strong></article>
+    <p>Limit <span id="weight">24 kg</span></p>`);
+    const padding = {rule:"nested-padding",before:"#a",after:"#b",label:"strong"};
+    const unit = {rule:"detached-unit",quantity:"#weight"};
+    const measure = async () => page.evaluate(inspectCraft, [padding,unit]);
+    const [frame, quantity] = await measure();
+    assert.equal(frame.status,"inspect");
+    assert.equal(frame.measurements.before.lines,2);
+    assert.equal(frame.measurements.after.lines,1);
+    assert.equal(quantity.status,"inspect");
+    await page.addStyleTag({content:"#weight {white-space:nowrap} #a section {padding:0}"});
+    assert.deepEqual((await measure()).map(r=>r.status),["within tolerance","within tolerance"]);
+    await page.locator("#b strong").evaluate(el=>{el.textContent="Different merchant";});
+    assert.equal((await measure())[0].status,"skipped");
+    await page.locator("#weight").evaluate(el=>{el.textContent="Gate 24";});
+    assert.equal((await measure())[1].status,"skipped");
+  } finally {await browser.close();}
+});

@@ -51,3 +51,58 @@ Use the name of the observed relationship as the heading and the reader’s task
 | Decimal alignment | The decimal points in comparable amounts land at different positions. |
 | [Chevron inset](https://voigt.work/second-cut/#chevron-inset) | A trailing arrow crowds the field edge or the selected label. |
 | [Selection stroke](https://voigt.work/second-cut/#selection-stroke) | A selected choice becomes hard to recognize once focus moves elsewhere. |
+| [Audience mismatch](https://voigt.work/second-cut/#audience-mismatch) | A prominent action serves someone other than the page’s reader. Verify its destination and intended user. |
+| [Nested padding](https://voigt.work/second-cut/#nested-padding) | An extra frame narrows the same content enough to wrap a label. Preserve frames that distinguish separate records. |
+| [Detached unit](https://voigt.work/second-cut/#detached-unit) | A quantity splits between its number and unit. Retain ordinary wrapping in the surrounding sentence. |
+| [Redundant eyebrow](https://voigt.work/second-cut/#redundant-eyebrow) | A label announces the same topic as its heading. Keep state, scope, product tier and navigation context. |
+| [False success](https://voigt.work/second-cut/#false-success) | A confirmation disagrees with the operation’s outcome. Exercise both failure and success in a disposable fixture. |
+
+## Measuring wrapping
+
+Run the bundled selectors against the field guide from the skill directory:
+
+```sh
+node craft-cli.mjs https://voigt.work/second-cut/ examples/wrapping.json --channel chrome
+```
+
+For **nested padding**, compare equal-width versions of one component in a disposable preview. Remove the redundant padded layer in the revision. Keep content, typography, and other layout styles constant. The probe measures the plain-text label width and rendered line count in each version. Two visible receipts may legitimately need separate containers. A wider label alone does not establish that the wrapper should go.
+
+For a **detached unit**, select the short quantity, including its internal space. Surrounding prose belongs outside that element. If the source is one long text node, wrap just the quantity in a plain inline span in the fixture. Compare `24 kg` with `24&nbsp;kg` at a width where the first version splits. Broaden the column again to verify that the original can also pass.
+
+```json
+[
+  {"rule":"nested-padding","before":"#original-receipt","after":"#revised-receipt","label":".merchant"},
+  {"rule":"detached-unit","quantity":".baggage-limit .weight"}
+]
+```
+
+## Testing save or copy feedback
+
+Use the product’s normal entry point on a controlled preview. For a save, reject one fixture request, reload the stored record and check the status message against its revision. Repeat with a successful acknowledgement. For a copy button, stub the clipboard in a fresh Playwright context **before navigation**. This example exercises failure first, then success, without touching the system clipboard.
+
+```js
+await context.addInitScript(() => {
+  window.copyTrial = { allow: false, written: null };
+  Object.defineProperty(navigator, "clipboard", {configurable:true, value:{
+    async writeText(value) {
+      if (!window.copyTrial.allow) throw new DOMException("Denied", "NotAllowedError");
+      window.copyTrial.written = value;
+    }
+  }});
+});
+await page.goto(previewUrl);
+const copy = page.getByRole("button", {name:"Copy prompt"});
+await copy.click();
+await expect(status).toHaveText("Select the prompt above to copy it.");
+expect(await page.evaluate(() => window.copyTrial.written)).toBeNull();
+await page.evaluate(() => {window.copyTrial.allow = true;});
+await copy.click();
+await expect(status).toHaveText("Copied");
+expect(await page.evaluate(() => window.copyTrial.written)).toBe(expectedPrompt);
+```
+
+Supply the fixture URL, the status locator and the exact expected text for the product. For a local-only draft, check the local record. For a queued save, verify the queue entry before claiming the work is queued.
+
+## Design references
+
+The audience check adapts Hallmark’s practice of starting from the visitor’s job. Its form feedback rule inspired the two-outcome test. The padding and eyebrow examples extend Impeccable’s guidance on nested cards and repeated heading labels. The unit example adapts Vercel’s typography guidance on keeping quantities together. [Hallmark](https://github.com/Nutlope/hallmark) · [Impeccable](https://impeccable.style/slop/) · [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md#typography)

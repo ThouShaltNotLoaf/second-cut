@@ -164,3 +164,15 @@ test("a treatment needs its styling evidence and nearby metadata", async () => {
   assert.equal(reviewFontInventory([title]).treatmentCandidates[0].id,"editorial-emphasis");
   assert.equal(reviewFontInventory([{...title,style:"normal"}]).treatmentCandidates.length,0);
 });
+
+test("generic feature eyebrow has a surviving heading while project state and audience survive", () => {
+  const findings = text => review(text).findings.filter(f => f.rule === "redundant-eyebrow");
+  const [match] = findings("[eyebrow] FEATURES\n# What you can do");
+  assert.equal(match.keptQuote, "What you can do");
+  assert.equal(findings("[eyebrow] FAQ\n# Frequently asked questions").length, 1);
+  assert.equal(findings("[eyebrow] Pricing\n# Plans and pricing").length, 1);
+  assert.equal(findings("[eyebrow] FAQ for editors\n# Frequently asked questions").length, 0);
+  for (const label of ["Archived", "Team plan", "For editors", "Features in beta"])
+    assert.equal(findings("[eyebrow] " + label + "\n# What you can do").length, 0);
+  assert.equal(findings("[eyebrow] Features\n# Offline maps").length, 0);
+});

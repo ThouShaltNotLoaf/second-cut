@@ -6,7 +6,7 @@
 
 ![The same three pricing cards before and after the fix. The longer family plan title pushes its button below its neighbors in the first row. All three buttons align in the second.](examples/wrap-check.png)
 
-[Explore the design patterns](https://voigt.work/second-cut/#tells).
+New examples cover a receipt squeezed by nested padding, a weight split across lines, a misplaced press download, a redundant label above a heading and a save that reports success while offline. [Explore the design patterns](https://voigt.work/second-cut/#tells).
 
 ## Get better first drafts
 

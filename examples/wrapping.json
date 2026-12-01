@@ -1,0 +1,5 @@
+[
+  {"rule":"nested-padding","before":"[data-revised=false] [data-receipt]","after":"[data-revised=true] [data-receipt]","label":"[data-merchant]"},
+  {"rule":"detached-unit","quantity":"[data-revised=false] [data-weight]"},
+  {"rule":"detached-unit","quantity":"[data-revised=true] [data-weight]"}
+]

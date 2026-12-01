@@ -129,6 +129,15 @@ function repeatsHeading(block, heading) {
   );
 }
 
+// Editorial equivalents with no extra qualifier. Keep the list narrow:
+// other labels often identify a tier, lifecycle state or audience.
+const eyebrowHeadings = new Map([
+  ["features", /^(what you can do|available features|included features)$/i],
+  ["faq", /^frequently asked questions$/i],
+  ["faqs", /^frequently asked questions$/i],
+  ["pricing", /^plans and pricing$/i],
+]);
+
 // Only match the same labeled value within its figure. Changing a unit, date,
 // denominator or qualifier changes the comparison. Never collapse identical
 // numbers across separate metrics.
@@ -221,6 +230,15 @@ export function reviewBlocks(blocks, context = "interface", reference = "") {
         keptLine: neighbor.line,
         keptQuote: neighbor.text,
         reason: "The adjacent heading already names this content.",
+      });
+    }
+    if (block.role === "eyebrow" && neighbor?.role === "heading" && neighbor.scope === block.scope &&
+        eyebrowHeadings.get(block.text.trim().toLowerCase())?.test(neighbor.text.trim().replace(/[.!?]$/, ""))) {
+      findings.push({
+        kind: "deletion", rule: "redundant-eyebrow", line: block.line, quote: block.text,
+        ...(block.selector && {selector:block.selector, keptSelector:neighbor.selector}),
+        keptLine:neighbor.line, keptQuote:neighbor.text,
+        reason:"The heading already names this topic. Check whether this label also provides navigation context.",
       });
     }
     const metric = blocks[index - 1];

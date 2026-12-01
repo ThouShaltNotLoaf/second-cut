@@ -21,9 +21,56 @@ export function inspectCraft(probes) {
     const radius = parseFloat(values[0]);
     return 2 * radius <= Math.min(rect(el).width, rect(el).height) ? radius : null;
   }
+  // Read ink fragments from text nodes. Element rectangles include empty space,
+  // and an inline element with descendants can contribute duplicate rectangles.
+  function lines(element) {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const tops = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const box of range.getClientRects()) {
+        if (box.width && box.height && !tops.some(top => Math.abs(top - box.top) <= 1))
+          tops.push(box.top);
+      }
+    }
+    return tops.length;
+  }
   return probes.map(probe => {
     const skip = reason => ({ probe, status: "skipped", reason });
     const result = (candidate, measurements) => ({ probe, status: candidate ? "inspect" : "within tolerance", measurements });
+    if (probe.rule === "detached-unit") {
+      const quantity = one(probe.quantity);
+      if (!quantity || !/^[+−-]?[\d.,]+\s+[\p{L}%°µ²³/]+$/u.test(quantity.textContent.trim()))
+        return skip("Select one numeric value and its unit, including the space between them.");
+      const css = getComputedStyle(quantity);
+      if (css.writingMode !== "horizontal-tb" || Array.from(quantity.querySelectorAll("*")).some(el =>
+        !visible(el) || getComputedStyle(el).font !== css.font || getComputedStyle(el).verticalAlign !== "baseline"))
+        return skip("Inspect mixed baselines or writing directions visually.");
+      const lineCount = lines(quantity);
+      return lineCount ? result(lineCount > 1, {quantity:quantity.textContent.trim(), lineCount})
+        : skip("The quantity has no rendered text.");
+    }
+    if (probe.rule === "nested-padding") {
+      const frames = [one(probe.before), one(probe.after)];
+      if (frames.includes(null) || frames[0] === frames[1] || !probe.label)
+        return skip("Select two distinct frames and a common label selector.");
+      const labels = frames.map(frame => frame.querySelectorAll(probe.label));
+      if (labels.some(matches => matches.length !== 1 || !visible(matches[0]) || matches[0].children.length))
+        return skip("Choose one visible plain-text label in each frame.");
+      const [a, b] = labels.map(matches => matches[0]);
+      const sameType = ["font","letterSpacing","wordSpacing","whiteSpace","wordBreak","overflowWrap","textTransform","writingMode"]
+        .every(key => getComputedStyle(a)[key] === getComputedStyle(b)[key]);
+      if (Math.abs(rect(frames[0]).width - rect(frames[1]).width) > 1 || !sameType ||
+          a.textContent.trim() !== b.textContent.trim() || getComputedStyle(a).writingMode !== "horizontal-tb")
+        return skip("Compare the same text and type in equal-width frames.");
+      const before = {widthPx:round(rect(a).width), lines:lines(a)};
+      const after = {widthPx:round(rect(b).width), lines:lines(b)};
+      if (!before.lines || !after.lines) return skip("Both labels must have rendered text.");
+      return result(before.lines > after.lines && before.widthPx < after.widthPx, {before, after});
+    }
     if (probe.rule === "chevron-inset") {
       const field = one(probe.field);
       if (!field || !probe.chevron || !Number.isFinite(probe.minInsetPx) || probe.minInsetPx < 0)
