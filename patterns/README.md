@@ -22,6 +22,8 @@ Copy the shape of [the example selectors](../examples/craft.json). Choose semant
 
 To inspect an adjacent row of controls, pass a probe such as `{"rule":"control-spacing","controls":".craft-controls label","minGapPx":8}`. Use the intended spacing for your component. It measures the shortest distance between consecutive full hit areas, including after they wrap. Check pointer and keyboard states visually for competing highlights.
 
+For a field with a custom arrow, use `{"rule":"chevron-inset","field":"#shipping-field","chevron":"svg","minInsetPx":12}`. Select the painted control boundary and its one arrow. The number is the distance from the arrow box to the outer edge on the inline-end side. Set the threshold from your control design. Inspect native arrows and long-label collisions visually.
+
 ## Editorial tests
 
 **Narrated interface and repeated confirmation.** Review one component at a time. Make a ledger of the facts, actions, consequences and states in each sentence, icon and badge. For a proposed deletion, quote the exact surviving element that carries each fact. Preserve the only accessible announcement of success, warning, time window, exception or qualified claim. A payment-success page can lose a repeated sentence while keeping its live status. Mention an emailed receipt only when the system actually sends one.
@@ -47,3 +49,5 @@ Use the name of the observed relationship as the heading and the reader’s task
 | Action hierarchy | Primary actions and credits compete for attention. |
 | Wrap-induced drift | One longer title moves an action away from its peers. |
 | Decimal alignment | The decimal points in comparable amounts land at different positions. |
+| [Chevron inset](https://voigt.work/second-cut/#chevron-inset) | A trailing arrow crowds the field edge or the selected label. |
+| [Selection stroke](https://voigt.work/second-cut/#selection-stroke) | A selected choice becomes hard to recognize once focus moves elsewhere. |

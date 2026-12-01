@@ -24,6 +24,21 @@ export function inspectCraft(probes) {
   return probes.map(probe => {
     const skip = reason => ({ probe, status: "skipped", reason });
     const result = (candidate, measurements) => ({ probe, status: candidate ? "inspect" : "within tolerance", measurements });
+    if (probe.rule === "chevron-inset") {
+      const field = one(probe.field);
+      if (!field || !probe.chevron || !Number.isFinite(probe.minInsetPx) || probe.minInsetPx < 0)
+        return skip("Supply one field, its rendered arrow selector and the intended minimum inset.");
+      const icons = field.querySelectorAll(probe.chevron);
+      const icon = icons[0];
+      if (icons.length !== 1 || !icon.checkVisibility({visibilityProperty:true, opacityProperty:true}) ||
+          rect(icon).width === 0 || rect(icon).height === 0)
+        return skip("Inspect native, background-image and pseudo-element arrows visually.");
+      const css = getComputedStyle(field);
+      if (css.writingMode !== "horizontal-tb") return skip("Inspect the arrow on the relevant writing axis.");
+      const box = rect(field), arrow = rect(icon);
+      const inset = css.direction === "rtl" ? arrow.left - box.left : box.right - arrow.right;
+      return result(inset < probe.minInsetPx, {inlineEndInsetPx:round(inset), minInsetPx:probe.minInsetPx});
+    }
     if (probe.rule === "control-spacing") {
       const controls = Array.from(document.querySelectorAll(probe.controls)).filter(visible);
       if (controls.length < 2 || !Number.isFinite(probe.minGapPx) || probe.minGapPx < 0)

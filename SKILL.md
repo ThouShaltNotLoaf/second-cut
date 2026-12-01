@@ -17,7 +17,7 @@ When a familiar choice feels wrong, name what is wrong on this screen. Inter or 
 
 For a money table, check the browser report’s `typography.amountColumns`. Each finding locates a column and measures how far apart its decimal points are. Compare the same receipts after aligning the amounts and trying tabular figures. An ID column has a different reading task.
 
-**Links and actions.** When controls and credits compete, use the [Action hierarchy companion](skills/action-hierarchy/SKILL.md) on that cluster. It covers labels, destinations, icons, dividers and what happens when the group wraps.
+**Links and actions.** When controls and credits compete, use the [Action hierarchy companion](skills/action-hierarchy/SKILL.md) on that cluster. It covers labels, destinations, icons, dividers, cramped dropdown chevrons, selection after focus moves, and what happens when the group wraps.
 
 **Layout.** On a disposable browser page, run `layout-cli.mjs` with the page, peer-card, title and action selectors and the longer text. Or import `stressPeerRows` from `layout.mjs` into existing Playwright automation. It measures before and after, changes one title temporarily, checks normal and doubled text, and restores the page. Report the viewport, selectors and measured difference. When peers stack, inspect readability on the phone. Check full browser zoom, keyboard focus, adjacent hover states, and scroll position across switches or disclosures manually where relevant.
 

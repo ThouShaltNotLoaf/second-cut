@@ -204,3 +204,23 @@ test("handoff version choices stay separate from the record option across input 
     assert.equal((await page.evaluate(inspectCraft,[probe]))[0].status, "inspect");
   } finally {await browser.close();}
 });
+
+test("custom arrows measure the inline-end inset and native arrows need visual review", async () => {
+  const { inspectCraft } = await import("./craft.mjs");
+  const browser = await chromium.launch({channel:process.env.SECOND_CUT_BROWSER || undefined});
+  try {
+    const page = await browser.newPage();
+    await page.setContent('<div id="field" style="position:relative;width:120px;height:40px"><svg aria-hidden="true" style="position:absolute;inset-inline-end:2px" width="12" height="8"></svg></div><select id="native"><option>Ground</option></select>');
+    const probe = {rule:"chevron-inset", field:"#field", chevron:"svg", minInsetPx:12};
+    for (const dir of ["ltr", "rtl"]) {
+      await page.locator("#field").evaluate((el,direction) => { el.dir = direction; },dir);
+      for (const inset of [2,14]) {
+        await page.locator("svg").evaluate((el,px) => {el.style.insetInlineEnd = px + "px";},inset);
+        const [finding] = await page.evaluate(inspectCraft,[probe]);
+        assert.equal(finding.measurements.inlineEndInsetPx,inset);
+        assert.equal(finding.status,inset < 12 ? "inspect" : "within tolerance");
+      }
+    }
+    assert.equal((await page.evaluate(inspectCraft,[{...probe,field:"#native"}]))[0].status,"skipped");
+  } finally { await browser.close(); }
+});

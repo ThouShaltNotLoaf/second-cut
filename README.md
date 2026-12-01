@@ -6,6 +6,8 @@
 
 ![The same three pricing cards before and after the fix. The longer family plan title pushes its button below its neighbors in the first row. All three buttons align in the second.](examples/wrap-check.png)
 
+[Explore the nine visual examples](https://voigt.work/second-cut/#tells) or [download the images](https://voigt.work/downloads/second-cut-examples.zip).
+
 ## Get better first drafts
 
 Give your agent this one-time setup request in a project where you want these defaults:
@@ -46,7 +48,7 @@ To contribute a family or pairing, include the source, the role on the page and 
 
 ## Action hierarchy
 
-The [Action hierarchy companion](skills/action-hierarchy/SKILL.md) reviews clusters of links, commands and metadata. Give it a header or toolbar and ask, “Which control would someone use to get the file? What tells them that?” It follows each label to its purpose and checks whether the grouping holds when text wraps. The ZIP includes its instructions. To install just this skill:
+The [Action hierarchy companion](skills/action-hierarchy/SKILL.md) reviews clusters of links, commands and metadata. Give it a header or toolbar and ask, “Which control would someone use to get the file? What tells them that?” It follows each label to its purpose and checks whether the grouping holds when text wraps. Two [illustrated control checks](https://voigt.work/second-cut/#chevron-inset) cover dropdown arrow clearance and selection that survives blur. The ZIP includes the review instructions and a browser measurement for custom arrow insets. To install just this skill:
 
 ```sh
 npx skills add https://github.com/ThouShaltNotLoaf/second-cut/tree/main/skills/action-hierarchy
