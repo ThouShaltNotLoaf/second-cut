@@ -6,7 +6,7 @@
 
 ![The same three pricing cards before and after the fix. The longer family plan title pushes its button below its neighbors in the first row. All three buttons align in the second.](examples/wrap-check.png)
 
-[Explore the nine visual examples](https://voigt.work/second-cut/#tells) or [download the images](https://voigt.work/downloads/second-cut-examples.zip).
+[Explore the design patterns](https://voigt.work/second-cut/#tells).
 
 ## Get better first drafts
 
