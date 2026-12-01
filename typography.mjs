@@ -110,6 +110,7 @@ export const typeBriefs = Object.fromEntries(
 // not a claim about which glyphs came from which physical font file.
 export function inspectTypeScale() {
   const styles = new Map();
+  const scopes = new Map();
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement;
@@ -132,9 +133,19 @@ export function inspectTypeScale() {
       .replace(/^["']|["']$/g, "");
     const size = parseFloat(css.fontSize);
     const weight = css.fontWeight;
-    const key = JSON.stringify([tag, family, size, weight]);
+    const region = el.closest("section,article,aside,nav,header,footer,table,form,main") ?? document.body;
+    if (!scopes.has(region)) scopes.set(region, scopes.size + 1);
+    const scope = region.id ? "#" + region.id : region.localName + " (region " + scopes.get(region) + ")";
+    const treatment = {
+      style: css.fontStyle, stretch: css.fontStretch, tracking: css.letterSpacing,
+      lineHeight: css.lineHeight, transform: css.textTransform, features: css.fontFeatureSettings,
+      numericVariant: css.fontVariantNumeric, axes: css.fontVariationSettings,
+    };
+    const key = JSON.stringify([scope, tag, family, size, weight, treatment]);
     if (!styles.has(key))
       styles.set(key, {
+        scope,
+        ...treatment,
         role: tag,
         family,
         size,
@@ -149,6 +160,7 @@ export function inspectTypeScale() {
   for (const a of rows)
     for (const b of rows) {
       if (
+        a.scope === b.scope && a.style === b.style &&
         a.role === b.role &&
         a.family === b.family &&
         a.weight === b.weight &&

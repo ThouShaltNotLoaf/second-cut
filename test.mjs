@@ -150,3 +150,17 @@ test("font index normalizes CSS aliases, distinguishes roles, and preserves chos
   assert.equal(reviewFontInventory(styles.slice(1)).pairs.length, 0);
   assert.deepEqual(lookupFamily("General Sans").evidence, []);
 });
+
+test("a treatment needs its styling evidence and nearby metadata", async () => {
+  const { reviewFontInventory } = await import("./font-index.mjs");
+  const heading = {family:"Space Grotesk",role:"h1",scope:"product"};
+  const label = {family:"JetBrains Mono",role:"small",transform:"uppercase",tracking:"1px",size:12,scope:"footer"};
+  const separate = reviewFontInventory([heading,label]);
+  assert.equal(separate.pairs.length,0);
+  assert.equal(separate.treatmentCandidates.length,0);
+  const same = reviewFontInventory([heading,{...label,scope:"product"}], ["Space Grotesk"]);
+  assert.equal(same.treatmentCandidates[0].assessment,"preserve selected family");
+  const title = {family:"Newsreader",role:"h1",style:"italic",tracking:"-1.5px",size:48,scope:"article"};
+  assert.equal(reviewFontInventory([title]).treatmentCandidates[0].id,"editorial-emphasis");
+  assert.equal(reviewFontInventory([{...title,style:"normal"}]).treatmentCandidates.length,0);
+});

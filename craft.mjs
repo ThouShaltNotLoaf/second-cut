@@ -1,0 +1,64 @@
+// Serializable in Playwright. Callers select elements with a known relationship.
+export function inspectCraft(probes) {
+  const round = n => Math.round(n * 10) / 10;
+  function rect(el) {
+    return el.getBoundingClientRect();
+  }
+  function visible(el) {
+    return !el.closest("[hidden],[inert],[aria-hidden=true],[data-second-cut-ignore]") &&
+      el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && rect(el).width > 0 && rect(el).height > 0;
+  }
+  function one(selector) {
+    const nodes = document.querySelectorAll(selector);
+    return nodes.length === 1 && visible(nodes[0]) ? nodes[0] : null;
+  }
+  function corners(el) {
+    const css = getComputedStyle(el);
+    if (css.transform !== "none" || css.rotate && css.rotate !== "none" ||
+      css.scale && css.scale !== "none" || css.clipPath !== "none") return null;
+    const values = ["TopLeft","TopRight","BottomRight","BottomLeft"].map(corner => css["border" + corner + "Radius"]);
+    if (new Set(values).size !== 1 || !/^\d+(?:\.\d+)?px$/.test(values[0])) return null;
+    const radius = parseFloat(values[0]);
+    return 2 * radius <= Math.min(rect(el).width, rect(el).height) ? radius : null;
+  }
+  return probes.map(probe => {
+    const skip = reason => ({ probe, status: "skipped", reason });
+    const result = (candidate, measurements) => ({ probe, status: candidate ? "inspect" : "within tolerance", measurements });
+    if (probe.rule === "alignment-drift") {
+      const peers = Array.from(document.querySelectorAll(probe.peers)).filter(visible);
+      if (peers.length < 2 || !peers.every(el => el.parentElement === peers[0].parentElement))
+        return skip("Select visible peers with a common parent.");
+      const edge = probe.edge ?? "left";
+      if (!["left","right"].includes(edge)) return skip("Choose left or right.");
+      const boxes = peers.map(rect);
+      if (Math.max(...boxes.map(r => r.left)) >= Math.min(...boxes.map(r => r.right))) return skip("Peers occupy different columns.");
+      const positions = boxes.map(r => r[edge]);
+      const spread = Math.max(...positions) - Math.min(...positions);
+      return result(spread > 1, {edge, positionsPx:positions.map(round), spreadPx:round(spread)});
+    }
+    if (probe.rule === "proximity-inversion") {
+      const nodes = [probe.heading, probe.detail, probe.nextHeading].map(one);
+      if (nodes.includes(null)) return skip("Each selector must resolve to one visible element.");
+      const [h, d, n] = nodes.map(rect);
+      const within = d.top - h.bottom;
+      const between = n.top - d.bottom;
+      if (Math.min(within, between) < 0 || Math.max(h.left,d.left,n.left) >= Math.min(h.right,d.right,n.right))
+        return skip("The groups must follow in a common vertical column.");
+      return result(within > between + 1, {withinGroupPx:round(within), betweenGroupsPx:round(between)});
+    }
+    if (probe.rule === "nonconcentric-radius") {
+      const outer = one(probe.outer), inner = one(probe.inner);
+      if (!outer || !inner || inner.parentElement !== outer || inner.matches("button,a,input,select,textarea,[role=button]"))
+        return skip("Choose a matching outer surface and a directly inset surface.");
+      const a = rect(outer), b = rect(inner);
+      const offsets = [b.top-a.top,a.right-b.right,a.bottom-b.bottom,b.left-a.left];
+      const r = corners(outer), s = corners(inner);
+      if (r === null || s === null || r <= 0 || Math.min(...offsets) <= 0 || Math.max(...offsets)-Math.min(...offsets) > 1)
+        return skip("This measurement needs circular corners and uniform positive inset.");
+      const inset = offsets.reduce((sum,n) => sum+n,0) / 4;
+      const expected = Math.max(0,r-inset);
+      return result(Math.abs(s-expected) > 1, {outerPx:r, insetPx:round(inset), innerPx:s, expectedInnerPx:round(expected)});
+    }
+    return skip("Unknown rule.");
+  });
+}

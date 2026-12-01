@@ -139,3 +139,31 @@ test("receipt review measures the rendered decimal column and skips mixed curren
     await browser.close();
   }
 });
+
+test("the handoff reproduces three relationships and preserves the page during measurements", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { reviewPage } = await import("./page.mjs");
+  const craft = JSON.parse(await readFile(new URL("./examples/craft.json", import.meta.url), "utf8"));
+  const browser = await chromium.launch({channel:process.env.SECOND_CUT_BROWSER || undefined});
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:800}});
+    await page.goto(new URL("./examples/craft.html", import.meta.url).href);
+    const body = await page.locator("body").innerHTML();
+    const before = (await reviewPage(page, {craft})).craft;
+    assert.deepEqual(before.map(r => r.status), Array(3).fill("inspect"));
+    assert.equal(before[0].measurements.spreadPx, 8);
+    assert.deepEqual(before[1].measurements, {withinGroupPx:20, betweenGroupsPx:6});
+    assert.equal(before[2].measurements.expectedInnerPx,12);
+    assert.equal(await page.locator("body").innerHTML(), body);
+    await page.getByLabel("Use longer records").check();
+    const clipped = () => page.locator("#project-name").evaluate(el => el.scrollWidth > el.clientWidth);
+    assert.ok(await clipped());
+    await page.getByLabel("Revised").check();
+    const after = (await reviewPage(page,{craft})).craft;
+    assert.deepEqual(after.map(r => r.status), Array(3).fill("within tolerance"));
+    assert.deepEqual(after[1].measurements, {withinGroupPx:4, betweenGroupsPx:18});
+    assert.equal(await clipped(), false);
+    await page.addStyleTag({content:".craft-shell {padding-left:18px}"});
+    assert.equal((await reviewPage(page,{craft})).craft[2].status,"skipped");
+  } finally { await browser.close(); }
+});

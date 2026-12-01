@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Second Cut · Project handoff proof</title>
+<style>
+.craft-proof { font: 16px/1.45 system-ui,sans-serif; color:#233036; max-width:42rem; margin:0; }
+.craft-proof * { box-sizing:border-box; }
+.craft-proof fieldset { border:0; padding:0; margin:0 0 1rem; min-width:0; }
+.craft-proof legend { font-weight:650; margin-bottom:.4rem; }
+.craft-proof label { display:inline-flex; align-items:center; gap:.35rem; min-height:2.75rem; padding:.35rem .65rem; cursor:pointer; }
+.craft-proof input { appearance:auto; accent-color:#922f27; inline-size:1em; block-size:1em; }
+.craft-proof label:has(input:checked) { background:#e8ecec; border-radius:3px; }
+.craft-proof label:focus-within { outline:2px solid #922f27; outline-offset:1px; }
+.craft-shell { padding:12px; border-radius:24px; background:#cad2d2; }
+.craft-sheet { border-radius:24px; padding:clamp(14px,4vw,28px); background:white; }
+.craft-proof h3 { font:600 1.15rem/1.4 system-ui,sans-serif; color:inherit; letter-spacing:normal; margin:0; }
+.craft-proof h4 { font:500 .9rem/1.4 system-ui,sans-serif; color:#4b5558; margin:0; letter-spacing:normal; }
+.craft-proof p { margin:0; font:inherit; }
+.craft-proof .craft-intro { margin-top:.25rem; }
+.craft-groups { margin-block:1rem; border-inline-start:1px dashed #b76359; padding-inline-start:10px; }
+.craft-groups section { display:grid; gap:20px; margin:0; padding:0; }
+.craft-groups section + section { margin:6px 0 0 8px; }
+.craft-owner { overflow-wrap:anywhere; }
+.craft-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.craft-proof .craft-long, .craft-proof .craft-note-fixed {display:none;}
+.craft-proof:has(#real-records:checked) .craft-short {display:none;}
+.craft-proof:has(#real-records:checked) .craft-long {display:inline;}
+.craft-proof:has(#craft-fixed:checked) .craft-sheet {border-radius:12px;}
+.craft-proof:has(#craft-fixed:checked) .craft-groups section {gap:4px;}
+.craft-proof:has(#craft-fixed:checked) .craft-groups section + section {margin:18px 0 0;}
+.craft-proof:has(#craft-fixed:checked) .craft-name {white-space:normal; overflow-wrap:anywhere;}
+.craft-proof:has(#craft-fixed:checked) .craft-intro {display:none;}
+.craft-proof:has(#craft-fixed:checked) .craft-note-original {display:none;}
+.craft-proof:has(#craft-fixed:checked) .craft-note-fixed {display:inline;}
+.craft-proof .craft-annotation {margin-top:.8rem; color:#70322d;}
+</style></head><body>
+<div class="craft-proof">
+<fieldset><legend>Project handoff</legend><label><input type="radio" name="craft-version" checked>Original</label><label><input type="radio" name="craft-version" id="craft-fixed">Revised</label><label><input type="checkbox" id="real-records">Use longer records</label></fieldset>
+<div class="craft-shell"><div class="craft-sheet">
+<h3>Project details</h3><p class="craft-intro">View the details of this project.</p>
+<div class="craft-groups"><section><h4 id="project-label">Project</h4><p class="craft-name" id="project-name"><span class="craft-short">East Pier</span><span class="craft-long">East Pier accessibility survey and winter maintenance handoff</span></p></section>
+<section><h4 id="owner-label">Owner</h4><p class="craft-owner"><span class="craft-short">Jules Lee</span><span class="craft-long">Alexandra Okafor-Montgomery</span></p></section></div>
+</div></div>
+<p class="craft-annotation"><span class="craft-note-original">Follow the dashed edge. “Owner” starts 8 px to the right of “Project.”</span><span class="craft-note-fixed">Both labels now share the dashed edge. Each value sits 4 px below its label.</span></p>
+</div>
+</body></html>

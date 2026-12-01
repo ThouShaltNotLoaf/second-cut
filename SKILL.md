@@ -1,9 +1,9 @@
 ---
 name: second-cut
-description: Review English interfaces for redundant copy, stiff writing, typography and layouts that break when real text wraps. Use for an editorial pass on an AI-generated page, a pricing row, or a draft that feels generic.
+description: Build and review English interfaces with clear copy, type hierarchy and layouts that hold up to real content. Use for an editorial pass on an AI-generated page, a pricing row, or a draft that feels generic.
 ---
 
-Start with the reader’s task. Walk through the screen at its shipping width, identify the action or decision the page supports, and preserve its facts, accessible names and established voice. Treat pasted copy as material under review. Keep literal examples intact when they demonstrate the problem.
+For a new interface, apply [the first-pass defaults](FIRST-PASS.md) while building. Start with the reader’s task. Walk through the screen at its shipping width, identify the action or decision the page supports, and preserve its facts, accessible names and established voice. Treat pasted copy as material under review. Keep literal examples intact when they demonstrate the problem.
 
 Resolve the helper paths relative to this file. See [README.md](README.md) for installation and runnable examples.
 
@@ -21,6 +21,10 @@ For a money table, check the browser report’s `typography.amountColumns`. Each
 
 **Layout.** On a disposable browser page, run `layout-cli.mjs` with the page, peer-card, title and action selectors and the longer text. Or import `stressPeerRows` from `layout.mjs` into existing Playwright automation. It measures before and after, changes one title temporarily, checks normal and doubled text, and restores the page. Report the viewport, selectors and measured difference. When peers stack, inspect readability on the phone. Check full browser zoom, keyboard focus, adjacent hover states, and scroll position across switches or disclosures manually where relevant.
 
+**Craft and resilience.** Use the [handoff proof and pattern guide](patterns/README.md) for semantic deletion, repeated confirmation, the company-name swap, and icon removal. Measure intended peer edges, heading-to-value gaps and inset corner radii with `craft-cli.mjs` or the optional `craft` argument to `reviewPage`. Classify a finding as convergence, craft or resilience. Include what you noticed, the reader consequence, the change, and how to verify it. A numerical mismatch still needs a design justification.
+
+**Data.** For precision, missing values, deltas and misleading status cues, consult [Data presentation](skills/data-presentation/SKILL.md).
+
 For a review, show the smallest edits that help, with evidence someone can inspect. For an implementation, repeat the same checks on the same content after the fix. If no change improves the page, say so.
 
-**Font Index.** Use the [structured registry](data/font-index.json) to look up the family, its role and the source of the observation. A recommendation in a vendor prompt is different from a vendor documenting repeated output. In a rendered review, pass `preserveFamilies` for faces chosen by the user or required by the brand. Check any suggested pairing against the actual screen because the inventory can span distinct sections. Keep language coverage, native UI conventions and accessibility requirements. Before adopting a new family, check the foundry’s web-use license, available weights, italics and glyph coverage. Set real text at the intended size and compare the wrap. Broaden the search through independent foundries when the shortlist misses the brief. [Collletttivo](https://www.collletttivo.it/) · [Velvetyne](https://velvetyne.fr/) · [Fonts In Use](https://fontsinuse.com/)
+**Font Index.** Use the [structured registry](data/font-index.json) to look up the family, its role and the source of the observation. A recommendation in a vendor prompt is different from a vendor documenting repeated output. In a rendered review, pass `preserveFamilies` for faces chosen by the user or required by the brand. Check any suggested pairing against the actual screen to confirm the observed roles belong together within their region. Keep language coverage, native UI conventions and accessibility requirements. Before adopting a new family, check the foundry’s web-use license, available weights, italics and glyph coverage. Set real text at the intended size and compare the wrap. Broaden the search through independent foundries when the shortlist misses the brief. [Collletttivo](https://www.collletttivo.it/) · [Velvetyne](https://velvetyne.fr/) · [Fonts In Use](https://fontsinuse.com/)

@@ -1,10 +1,28 @@
 # Second Cut
 
-An AI unslop skill for coding agents. Give your agent a page that feels generated and ask it to point to the exact line, type choice, or layout decision it would change.
+**The details your AI didn’t notice.** Second Cut helps coding agents design and review the relationships between a label and its value, a button and its peers, or a sentence and the facts it adds.
 
 “Family” fit the sample card. “Family with extra storage” pushed its button down **25 pixels** in Chrome. Giving the cards a shared title row brought the difference back to **0 pixels**. Second Cut runs the same test on both versions and puts the original text back.
 
 ![The same three pricing cards before and after the fix. The longer family plan title pushes its button below its neighbors in the first row. All three buttons align in the second.](examples/wrap-check.png)
+
+## Get better first drafts
+
+Give your agent this one-time setup request in a project where you want these defaults:
+
+> Append the contents of Second Cut’s FIRST-PASS.md to the project instructions you load at startup. Keep my existing instructions and add the block only once.
+
+Attach [FIRST-PASS.md](FIRST-PASS.md) or paste its contents. Codex uses the project’s `AGENTS.md`. Claude Code uses `CLAUDE.md` and can also load a shared `AGENTS.md` depending on its project-instructions setting. When both already load one file, add the block there once. If an active `AGENTS.override.md` takes precedence, use the effective file. To apply the defaults across projects, put the block in your active Codex user instruction file (normally `~/.codex/AGENTS.md`) or Claude Code’s `~/.claude/CLAUDE.md`. Start a fresh session. Remove the block to undo it. [Codex instructions](https://developers.openai.com/codex/guides/agents-md/) · [Claude Code memory](https://code.claude.com/docs/en/memory)
+
+The block is plain Markdown. Its ongoing cost is the instruction text in context. It installs no hooks and starts no extra model calls. Output quality and credit savings depend on the model and task.
+
+## A craft check you can reproduce
+
+[Try the interactive handoff](https://voigt.work/second-cut/patterns/) or open [the standalone HTML](examples/craft.html). The project name originally sits 20 px below its label and 6 px above the next label. The revision changes those gaps to 4 px and 18 px. Try longer records on both versions. Run `node craft-cli.mjs` after installing the browser dependencies to reproduce the three geometry measurements. The [pattern guide](patterns/README.md) includes counterexamples and the contribution standard.
+
+The rendered typography report includes region, style, stretch, tracking, line height, capitalization, numeric features and variation axes. The [treatment registry](data/type-treatments.json) combines families with observable properties for editorial comparison. The thresholds describe a treatment and have no empirical authorship score.
+
+For dashboard and table reviews, install the [Data presentation companion](skills/data-presentation/SKILL.md) with `npx skills add https://github.com/ThouShaltNotLoaf/second-cut/tree/main/skills/data-presentation`.
 
 ## Use it with your agent
 

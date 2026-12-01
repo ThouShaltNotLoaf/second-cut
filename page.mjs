@@ -1,3 +1,4 @@
+import { inspectCraft } from "./craft.mjs";
 import { reviewFontInventory } from "./font-index.mjs";
 import { collectBlocks, renderedTree } from "./source.mjs";
 import { inspectAmountColumns, inspectTypeScale, typeOptions } from "./typography.mjs";
@@ -7,7 +8,7 @@ import { reviewBlocks } from "./review.mjs";
 // Source positions in this report are DOM selectors and element order.
 export async function reviewPage(
   page,
-  { context, reference = "", currentFamily = "", preserveFamilies = [] } = {},
+  { context, reference = "", currentFamily = "", preserveFamilies = [], craft = [] } = {},
 ) {
   const tree = await page.evaluate(renderedTree);
   const { blocks, skipped } = collectBlocks([tree]);
@@ -25,6 +26,7 @@ export async function reviewPage(
   }
   return {
     ...report,
+    ...(craft.length ? { craft: await page.evaluate(inspectCraft, craft) } : {}),
     coverage: {
       format: "rendered",
       positions: "DOM element order",

@@ -1,0 +1,5 @@
+[
+  {"rule":"alignment-drift","peers":".craft-groups > section","edge":"left"},
+  {"rule":"proximity-inversion","heading":"#project-label","detail":"#project-name","nextHeading":"#owner-label"},
+  {"rule":"nonconcentric-radius","outer":".craft-shell","inner":".craft-sheet"}
+]

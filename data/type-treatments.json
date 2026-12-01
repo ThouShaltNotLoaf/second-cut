@@ -1,0 +1,18 @@
+[
+  {
+    "id": "editorial-emphasis",
+    "headingFamilies": ["Instrument Serif", "Playfair Display", "Newsreader"],
+    "minHeadingPx": 40,
+    "requiresItalic": true,
+    "maxTrackingEm": -0.02,
+    "question": "At phone width, does italic emphasis mark a particular word or make the entire title harder to read?"
+  },
+  {
+    "id": "technical-labels",
+    "headingFamilies": ["Space Grotesk"],
+    "labelFamilies": ["JetBrains Mono", "Fira Code", "IBM Plex Mono", "Space Mono"],
+    "labelTransform": "uppercase",
+    "minLabelTrackingEm": 0.05,
+    "question": "Which labels contain codes that benefit from fixed-width characters? Compare ordinary labels in the existing body face."
+  }
+]
