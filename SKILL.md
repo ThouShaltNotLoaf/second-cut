@@ -19,7 +19,7 @@ For nested padding and detached units, the [pattern guide](patterns/README.md#me
 
 For a money table, check the browser report’s `typography.amountColumns`. Each finding locates a column and measures how far apart its decimal points are. Compare the same receipts after aligning the amounts and trying tabular figures. An ID column has a different reading task.
 
-**Links and actions.** When controls and credits compete, use the [Action hierarchy companion](skills/action-hierarchy/SKILL.md) on that cluster. Use it for audience mismatch, false success, icon or divider meaning, chevron inset, selection after focus moves, and wrapped groups.
+**Links and actions.** When controls and credits compete, use the [Action hierarchy companion](skills/action-hierarchy/SKILL.md) on that cluster. Use it for audience mismatch, false success, icon or divider meaning, chevron inset, selection after focus moves, wrapped groups, button label balance, selection depth and shadow bleed at sticky edges.
 
 **Layout.** On a disposable browser page, run `layout-cli.mjs` with the page, peer-card, title and action selectors and the longer text. Or import `stressPeerRows` from `layout.mjs` into existing Playwright automation. It measures before and after, changes one title temporarily, checks normal and doubled text, and restores the page. Report the viewport, selectors and measured difference. When peers stack, inspect readability on the phone. Check full browser zoom, keyboard focus, adjacent hover states, and scroll position across switches or disclosures manually where relevant.
 

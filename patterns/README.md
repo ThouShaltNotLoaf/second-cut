@@ -50,6 +50,9 @@ Use the name of the observed relationship as the heading and the reader’s task
 | Wrap-induced drift | One longer title moves an action away from its peers. |
 | Decimal alignment | The decimal points in comparable amounts land at different positions. |
 | [Chevron inset](https://voigt.work/second-cut/#chevron-inset) | A trailing arrow crowds the field edge or the selected label. |
+| [Shadow bleed](https://voigt.work/second-cut/#shadow-bleed) | Scroll a raised panel behind a sticky heading and inspect the exposed strip along the column edge. |
+| [Button label balance](https://voigt.work/second-cut/#button-label-balance) | Compare the visible space around the lettering, including any underline. |
+| [Selection depth](https://voigt.work/second-cut/#selection-depth) | Switch peer controls and compare their painted bottom edges after release. |
 | [Selection stroke](https://voigt.work/second-cut/#selection-stroke) | A selected choice becomes hard to recognize once focus moves elsewhere. |
 | [Audience mismatch](https://voigt.work/second-cut/#audience-mismatch) | A prominent action serves someone other than the page’s reader. Verify its destination and intended user. |
 | [Nested padding](https://voigt.work/second-cut/#nested-padding) | An extra frame narrows the same content enough to wrap a label. Preserve frames that distinguish separate records. |
