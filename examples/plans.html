@@ -3,21 +3,34 @@
 <title>Second Cut · Wrapping plan titles</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf0f1;color:#202529;font:16px/1.5 system-ui,sans-serif}main{max-width:820px;padding:32px;margin:auto}h1{font-size:26px;margin:0 0 4px}p{margin:0 0 20px}h2{font-size:18px;margin:20px 0 8px}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}.plan{background:white;padding:16px;border:1px solid #a6aeb1}h3{font-size:20px;line-height:1.25;margin:0;max-width:11ch}.plan button{font:inherit;background:#283136;color:white;border:0;border-radius:3px;padding:7px 12px;margin-top:12px;width:fit-content}.fixed .plan{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-items:start}button:focus-visible{outline:3px solid #ab3028;outline-offset:2px}@media(max-width:540px){.row{grid-template-columns:1fr;gap:8px}.fixed .plan{grid-row:auto;grid-template-rows:auto}}
+
+table {width:18em; max-width:100%; font-variant-numeric:tabular-nums} th,td {text-align:left} th:last-child,td:last-child {text-align:right}
+/* Each guide starts at the first action's midpoint and spans the row. */
+@media (min-width:541px) {
+  .row { container-type:inline-size; overflow:clip; isolation:isolate; }
+  .plan button { position:relative; }
+  .plan:first-child button::before {
+    content:""; position:absolute; z-index:1; pointer-events:none;
+    top:50%; left:-17px; width:100cqw;
+    border-top:2px dashed #ad3129; filter:drop-shadow(0 1px 0 white);
+  }
+  .plan button span { position:relative; z-index:2; background:#283136; }
+}
 </style>
 <main>
 <h1>When a plan name wraps</h1>
-<p>Only the middle title changes. Compare the positions of the three buttons.</p>
+<p>The dashed guide marks the center of the first button. Follow it across each row.</p>
 <section class="before"><h2>Before · each card sets its own spacing</h2>
 <div class="row">
-<div class="plan"><h3>Individual</h3><button>Choose plan</button></div>
-<div class="plan"><h3>Family</h3><button>Choose plan</button></div>
-<div class="plan"><h3>Business</h3><button>Choose plan</button></div>
+<div class="plan"><h3>Individual</h3><button><span>Choose plan</span></button></div>
+<div class="plan"><h3>Family</h3><button><span>Choose plan</span></button></div>
+<div class="plan"><h3>Business</h3><button><span>Choose plan</span></button></div>
 </div></section>
 <section class="fixed"><h2>After · the cards share a title row</h2>
 <div class="row">
-<div class="plan"><h3>Individual</h3><button>Choose plan</button></div>
-<div class="plan"><h3>Family</h3><button>Choose plan</button></div>
-<div class="plan"><h3>Business</h3><button>Choose plan</button></div>
+<div class="plan"><h3>Individual</h3><button><span>Choose plan</span></button></div>
+<div class="plan"><h3>Family</h3><button><span>Choose plan</span></button></div>
+<div class="plan"><h3>Business</h3><button><span>Choose plan</span></button></div>
 </div></section>
 </main>
 <article style="max-width:820px;margin:0 auto;padding:0 32px 32px">
@@ -26,4 +39,9 @@
 <p>12 of 20 seats used.</p></figure>
 <p>Here’s the thing: Payouts over $5,000 take four business days.</p>
 <p>Compare receipt IDs <code>PAY-01O41</code> and <code>PAY-01041</code>.</p>
+<table><caption>Receipt amounts</caption>
+<thead><tr><th>Original</th><th>Aligned</th></tr></thead>
+<tbody><tr><td>$7.42</td><td>$7.42</td></tr>
+<tr><td>$186.07</td><td>$186.07</td></tr>
+<tr><td>$2,084.95</td><td>$2,084.95</td></tr></tbody></table>
 </article></html>

@@ -83,6 +83,14 @@ A reading study found that different readers reached their best speeds in differ
 
 With a browser page, `reviewPage(page, {context:"interface", currentFamily:"Inter"})` also returns a type inventory. Inspect its same-role examples before introducing more type. Three equivalent labels at 14, 15 and 16 px may work at one size; a section heading that signals a real change of subject can keep its distinction. Inspect the role groups for extra families and weights. Try an existing design-system token and recheck the same screen at phone width and increased text size. [USWDS font-size tokens](https://designsystem.digital.gov/design-tokens/typesetting/font-size/)
 
+## Patterns worth measuring
+
+In the [example](examples/plans.html), the two receipt columns contain identical amounts. Run `reviewPage(page, {context:"data"})` on it and inspect `typography.amountColumns`. The report gives the one-based table and column numbers, visible row count and decimal spread in CSS pixels. It checks simple text cells in a common currency with two decimal places across at least three rows. Phone numbers, IDs, mixed currencies, complex markup and stacked mobile cells fall outside this check. A spread above two pixels is a prompt to inspect the column. [USWDS table guidance](https://designsystem.digital.gov/components/table/#guidance)
+
+[Hallmark’s linter](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/scripts/sloplint.mjs) looks for familiar display-serif pairings and missing tabular figures in large numeric styles. Second Cut shows the familiar face beside alternatives and checks how actual receipt amounts align. [Impeccable’s text rules](https://github.com/pbakaus/impeccable/blob/e133001fee028d577d3640aecc107f4d6805cf34/crates/foundation/src/rules/text.rs) distinguish repeated kicker patterns from meaningful navigation and form labels.
+
+To suggest a pattern, include the smallest page that exhibits it, the reader’s task and an example where the same treatment works. For a measurable pattern, include a way to reproduce the finding and an expected result after the fix. For a matter of taste, compare the same content in both treatments and describe what changes for the reader.
+
 ## Tests and license
 
 Run `npm test` for the copy, parser and CLI regressions. After installing Chromium, run `npm run test:layout` for the real-browser checks. Set `SECOND_CUT_BROWSER=chrome` to run them with installed Chrome.

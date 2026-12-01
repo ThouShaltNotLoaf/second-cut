@@ -118,3 +118,24 @@ test("type inventory compares visible peers within the same role, family and wei
     await browser.close();
   }
 });
+
+test("receipt review measures the rendered decimal column and skips mixed currencies and identifiers", async () => {
+  const { reviewPage } = await import("./page.mjs");
+  const browser = await chromium.launch({ channel: process.env.SECOND_CUT_BROWSER || undefined });
+  try {
+    const page = await browser.newPage();
+    await page.goto(new URL("./examples/plans.html", import.meta.url).href);
+    const check = async () => (await reviewPage(page, { context: "data" })).typography.amountColumns;
+    const [finding] = await check();
+    assert.equal(finding.column, 1);
+    assert.ok(finding.decimalSpreadPx > 20);
+    assert.equal((await check()).length, 1);
+    const first = page.locator("tbody td").first();
+    for (const value of ["£7.42", "ID-7.42"]) {
+      await first.evaluate((el, text) => { el.textContent = text; }, value);
+      assert.deepEqual(await check(), []);
+    }
+  } finally {
+    await browser.close();
+  }
+});

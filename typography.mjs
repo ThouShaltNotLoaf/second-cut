@@ -174,3 +174,45 @@ export function inspectTypeScale() {
     nearSizes,
   };
 }
+
+// Runs in the browser. Measure the punctuation itself so an already aligned
+// column passes regardless of its font, alignment rule or surrounding padding.
+export function inspectAmountColumns() {
+  const findings = [];
+  for (const [index, table] of Array.from(document.querySelectorAll("table")).entries()) {
+    if (table.closest("[data-second-cut-ignore], [aria-hidden=true], [inert]")) continue;
+    const rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows))
+      .filter(row => row.cells.length && row.getClientRects().length);
+    if (rows.length < 3 || rows.some(row => row.cells.length !== rows[0].cells.length ||
+      Array.from(row.cells).some(cell => cell.colSpan !== 1 || cell.rowSpan !== 1))) continue;
+
+    for (let column = 0; column < rows[0].cells.length; column++) {
+      const positions = [];
+      let currency;
+      for (const row of rows) {
+        const cell = row.cells[column];
+        if (cell.matches("[data-second-cut-ignore]") || cell.closest("[aria-hidden=true],[inert],[data-second-cut-ignore]") ||
+            cell.childNodes.length !== 1 || cell.firstChild.nodeType !== Node.TEXT_NODE ||
+            getComputedStyle(cell).display !== "table-cell" || getComputedStyle(cell).visibility !== "visible") break;
+        const text = cell.textContent;
+        const match = /^\s*(-?)([$£€])(?:\d+|\d{1,3}(?:,\d{3})+)\.\d{2}\s*$/.exec(text);
+        if (!match || (currency && currency !== match[2])) break;
+        currency = match[2];
+        const dot = text.indexOf(".");
+        const range = document.createRange();
+        range.setStart(cell.firstChild, dot);
+        range.setEnd(cell.firstChild, dot + 1);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width || !rect.height) break;
+        positions.push(rect.left);
+      }
+      if (positions.length !== rows.length) continue;
+      const spread = Math.max(...positions) - Math.min(...positions);
+      if (spread > 2) findings.push({
+        table: index + 1, column: column + 1, rows: rows.length,
+        decimalSpreadPx: Math.round(spread * 10) / 10,
+      });
+    }
+  }
+  return findings;
+}

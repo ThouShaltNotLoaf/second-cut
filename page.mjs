@@ -1,5 +1,5 @@
 import { collectBlocks, renderedTree } from "./source.mjs";
-import { inspectTypeScale, typeOptions } from "./typography.mjs";
+import { inspectAmountColumns, inspectTypeScale, typeOptions } from "./typography.mjs";
 import { reviewBlocks } from "./review.mjs";
 
 // Use the agent's existing browser page, including a locally authenticated page.
@@ -17,6 +17,7 @@ export async function reviewPage(
     report.typography = {
       ...typeOptions(context, currentFamily),
       inventory: await page.evaluate(inspectTypeScale),
+      amountColumns: await page.evaluate(inspectAmountColumns),
     };
   }
   return {
