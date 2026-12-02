@@ -48,6 +48,8 @@ To contribute a family or pairing, include the source, the role on the page and 
 
 ## Action hierarchy
 
+The [dead-end empty state example](https://voigt.work/second-cut/#dead-end-empty-state) lets you create the first project in an empty list. The skill also covers lists that fill automatically, read-only roles and filtered results.
+
 The [Action hierarchy companion](skills/action-hierarchy/SKILL.md) reviews clusters of links, commands and metadata. Give it a header or toolbar and ask, “Which control would someone use to get the file? What tells them that?” It follows each label to its purpose and checks whether the grouping holds when text wraps. Two [illustrated control checks](https://voigt.work/second-cut/#chevron-inset) cover dropdown arrow clearance and selection that survives blur. The ZIP includes the review instructions and a browser measurement for custom arrow insets. To install just this skill:
 
 ```sh

@@ -54,6 +54,7 @@ Use the name of the observed relationship as the heading and the reader’s task
 | [Button label balance](https://voigt.work/second-cut/#button-label-balance) | Compare the visible space around the lettering, including any underline. |
 | [Selection depth](https://voigt.work/second-cut/#selection-depth) | Switch peer controls and compare their painted bottom edges after release. |
 | [Selection stroke](https://voigt.work/second-cut/#selection-stroke) | A selected choice becomes hard to recognize once focus moves elsewhere. |
+| [Dead-end empty state](https://voigt.work/second-cut/#dead-end-empty-state) | A list reports zero records and leaves the reader guessing how the first one gets there. Check the available action or the event that fills the list. |
 | [Audience mismatch](https://voigt.work/second-cut/#audience-mismatch) | A prominent action serves someone other than the page’s reader. Verify its destination and intended user. |
 | [Nested padding](https://voigt.work/second-cut/#nested-padding) | An extra frame narrows the same content enough to wrap a label. Preserve frames that distinguish separate records. |
 | [Detached unit](https://voigt.work/second-cut/#detached-unit) | A quantity splits between its number and unit. Retain ordinary wrapping in the surrounding sentence. |
